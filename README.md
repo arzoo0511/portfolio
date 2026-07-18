@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Arzoo Rai — Neural Interface Portfolio
 
-## Getting Started
+A cinematic, animation-heavy portfolio built with **Next.js 16 + Tailwind v4 + Framer Motion**, featuring:
 
-First, run the development server:
+- **Liquid aurora background** — hand-written WebGL fragment shader (domain-warped fractal noise) that flows like liquid marble and warms toward your cursor
+- **Neural constellation** — a canvas particle graph that links nodes and leans toward the pointer
+- **Terminal boot preloader** (once per session, click to skip)
+- **Custom magnetic cursor** with contextual labels (desktop only)
+- **Kinetic hero type**, decode/scramble headings, count-up stats, holographic tilt cards, scroll-driven timeline spine, orbital skills map, infinite marquee
+- The original **Mind Palace** experience preserved at [`/mind-palace`](http://localhost:3000/mind-palace) (linked from the footer)
 
-```bash
+## Running locally
+
+> ⚠️ **Node on this machine:** the `node`/`npm` on PATH is an ancient v6 from Brackets and will fail.
+> Use a modern Node (≥ 18). A working v22 binary exists at
+> `C:\Users\ICG\AppData\Local\ms-playwright-go\1.50.1\node.exe`.
+> Best fix: install Node LTS from https://nodejs.org and remove `C:\Program Files (x86)\Brackets` from PATH.
+
+```powershell
+# with a proper Node install:
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# or, using the existing Playwright-bundled Node directly:
+& "C:\Users\ICG\AppData\Local\ms-playwright-go\1.50.1\node.exe" node_modules\next\dist\bin\next dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`?still=1` on any URL freezes all animation (useful for screenshots).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+All text/data lives in **`components/neo/data.ts`** — profile, roles, experience, projects, publications, blog posts, skills, stats. Edit that one file; the UI updates everywhere.
 
-To learn more about Next.js, take a look at the following resources:
+### Placeholders to fill in
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Headshot** — drop a square photo at `public/avatar.jpg`, then set `profile.avatar = "/avatar.jpg"` in `components/neo/data.ts`
+- **SCAAT / PATHS repo links** — currently point at your GitHub profile; swap in the real repo URLs in `projects[]`
+- **Résumé link** — `profile.resumeUrl` (currently your Drive link)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Structure
 
-## Deploy on Vercel
+```
+app/
+  page.tsx            → the neural interface (main site)
+  mind-palace/        → the original Mind Palace, kept as an easter egg
+components/neo/
+  data.ts             → ALL content (single source of truth)
+  LiquidBackground    → WebGL shader background
+  NeuralField         → particle constellation
+  CustomCursor, Preloader, ScrollProgress, NavbarNeo
+  ui/                 → Reveal, TiltCard, Magnetic, Counter, ScrambleText, Marquee, SectionHeading
+  sections/           → Hero, About, Experience, Projects, Research, Arsenal, Leadership, Connect, Footer
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Builds fully static — deploys anywhere (Vercel recommended): `next build` then push to Vercel.

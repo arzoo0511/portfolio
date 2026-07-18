@@ -1,29 +1,27 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google"; // eslint-disable-line @typescript-eslint/no-unused-vars
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Quant Developer & AI Engineer Portfolio",
-  description: "Portfolio of a Quant Developer & AI Engineer specializing in financial systems and LLMs.",
+  title: "Arzoo Rai — AI / ML Engineer",
+  description:
+    "The neural interface of Arzoo Rai — AI/ML engineer building intelligent systems: BEV perception for autonomous driving, on-device voice assistants, and self-critiquing RL trading agents.",
+  metadataBase: new URL("https://arzoorai.dev"),
+  openGraph: {
+    title: "Arzoo Rai — AI / ML Engineer",
+    description:
+      "Intelligent systems that see, listen and decide. Perception · On-device AI · RL · Agents.",
+    type: "website",
+  },
 };
+
+export const viewport: Viewport = {
+  themeColor: "#050308",
+};
+
+// Loaded at runtime via <link> (React 19 hoists these to <head>) so the build
+// never blocks on a font-server fetch.
+const FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap";
 
 export default function RootLayout({
   children,
@@ -32,11 +30,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
-      >
-        {children}
-      </body>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={FONTS_HREF} />
+      </head>
+      <body className="antialiased bg-ink text-foreground">{children}</body>
     </html>
   );
 }
