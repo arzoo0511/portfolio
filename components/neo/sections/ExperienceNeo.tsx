@@ -84,7 +84,10 @@ export default function ExperienceNeo() {
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {exp.highlights.map((h, j) => (
                   <Reveal key={j} delay={0.06 * j}>
-                    <div className="group glass-soft h-full rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/30">
+                    <div
+                      onTouchStart={() => {}}
+                      className="group glass-soft h-full rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/30 active:-translate-y-0.5 active:border-gold/30"
+                    >
                       <h4 className="mb-2 font-heading text-sm font-bold text-white/90">
                         {h.title}
                       </h4>

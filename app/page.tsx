@@ -16,12 +16,15 @@ import FooterNeo from "@/components/neo/sections/FooterNeo";
 import { Marquee } from "@/components/neo/ui/Marquee";
 import { marquee } from "@/components/neo/data";
 import StillMode from "@/components/neo/StillMode";
+import MotionPermissionPrompt from "@/components/neo/MotionPermissionPrompt";
+import CommandPalette from "@/components/neo/CommandPalette";
 
 export default function Home() {
   return (
     <>
       <StillMode />
       <Preloader />
+      <MotionPermissionPrompt />
 
       {/* fixed art layers */}
       <LiquidBackground />
@@ -39,6 +42,7 @@ export default function Home() {
       <CustomCursor />
       <ScrollProgress />
       <NavbarNeo />
+      <CommandPalette />
 
       {/* content */}
       <main className="relative z-10">

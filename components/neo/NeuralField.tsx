@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useDeviceTilt } from "./useDeviceTilt";
+import { getPerfTier } from "./usePerfTier";
 
 /**
  * NeuralField — a Canvas 2D constellation of drifting nodes that link to their
@@ -24,8 +26,31 @@ const PALETTE = [
   [244, 114, 182], // magenta
 ];
 
+type MouseState = { x: number; y: number; active: boolean };
+
 export default function NeuralField() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const mouseRef = useRef<MouseState | null>(null);
+  const touchActiveRef = useRef(false);
+  const { tilt } = useDeviceTilt();
+
+  // Phone tilt substitutes for cursor gravity on touch devices — only once
+  // tilted meaningfully past the calibrated flat baseline, so the field
+  // isn't permanently "stuck" reacting at rest, and never while a real
+  // touch-drag is in progress (that always takes priority).
+  useEffect(() => {
+    const m = mouseRef.current;
+    if (!m || touchActiveRef.current) return;
+    const mag = Math.hypot(tilt.x, tilt.y);
+    if (mag < 0.08) {
+      m.active = false;
+      return;
+    }
+    m.x = (0.5 + tilt.x * 0.4) * window.innerWidth;
+    m.y = (0.5 + tilt.y * 0.4) * window.innerHeight;
+    m.active = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tilt.x, tilt.y]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -41,7 +66,8 @@ export default function NeuralField() {
     let h = 0;
     let dpr = 1;
     let nodes: Node[] = [];
-    const mouse = { x: -9999, y: -9999, active: false };
+    const mouse: MouseState = { x: -9999, y: -9999, active: false };
+    mouseRef.current = mouse;
 
     const build = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -53,10 +79,11 @@ export default function NeuralField() {
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // density scales with area but is capped for perf
+      // density scales with area but is capped for perf — lower on low-end devices
+      const low = getPerfTier() === "low";
       const count = Math.min(
-        110,
-        Math.floor((w * h) / 16000)
+        low ? 45 : 110,
+        Math.floor((w * h) / (low ? 26000 : 16000))
       );
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
@@ -74,6 +101,13 @@ export default function NeuralField() {
       mouse.y = e.clientY;
       mouse.active = true;
     };
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "touch") touchActiveRef.current = true;
+      onMove(e);
+    };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerType === "touch") touchActiveRef.current = false;
+    };
     const onLeave = () => {
       mouse.active = false;
       mouse.x = -9999;
@@ -82,6 +116,9 @@ export default function NeuralField() {
 
     window.addEventListener("resize", build);
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointerup", onUp, { passive: true });
+    window.addEventListener("pointercancel", onUp, { passive: true });
     document.addEventListener("pointerleave", onLeave);
 
     const LINK = 128;
@@ -89,10 +126,15 @@ export default function NeuralField() {
 
     let raf = 0;
     let running = true;
+    let frameCount = 0;
 
     const step = () => {
       if (!running) return;
       raf = requestAnimationFrame(step);
+
+      frameCount++;
+      if (getPerfTier() === "low" && frameCount % 2 === 0) return;
+
       ctx.clearRect(0, 0, w, h);
 
       for (let i = 0; i < nodes.length; i++) {
@@ -204,8 +246,12 @@ export default function NeuralField() {
     return () => {
       running = false;
       cancelAnimationFrame(raf);
+      mouseRef.current = null;
       window.removeEventListener("resize", build);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
       document.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", onVis);
     };

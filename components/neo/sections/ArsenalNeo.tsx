@@ -16,47 +16,58 @@ const RINGS = [
 
 function Orbit() {
   return (
-    <div className="relative mx-auto hidden h-[420px] w-[420px] shrink-0 items-center justify-center md:flex">
-      {/* rotating dashed guide rings */}
-      {RINGS.map((ring, i) => (
-        <div
-          key={`g${i}`}
-          className="absolute rounded-full border border-dashed border-white/10"
-          style={{
-            width: ring.r * 2,
-            height: ring.r * 2,
-            animation: `orbit-spin ${ring.spin}s linear infinite`,
-            animationDirection: ring.reverse ? "reverse" : "normal",
-          }}
-        />
-      ))}
+    // Outer box owns the responsive layout footprint. The inner 420x420 stage
+    // keeps its original geometry untouched and is scaled visually to fit —
+    // this was previously hidden below `md`, losing the diagram entirely on
+    // mobile even though it's cheap, pure-CSS animation with no perf cost.
+    <div className="relative mx-auto flex h-[240px] w-[240px] shrink-0 items-center justify-center sm:h-[300px] sm:w-[300px] md:h-[420px] md:w-[420px]">
+      <div
+        className="relative h-[420px] w-[420px] shrink-0 [--orbit-scale:0.571] sm:[--orbit-scale:0.714] md:[--orbit-scale:1]"
+        style={{ transform: "scale(var(--orbit-scale))" }}
+      >
+        {/* rotating dashed guide rings */}
+        {RINGS.map((ring, i) => (
+          <div
+            key={`g${i}`}
+            className="absolute rounded-full border border-dashed border-white/10"
+            style={{
+              width: ring.r * 2,
+              height: ring.r * 2,
+              left: `calc(50% - ${ring.r}px)`,
+              top: `calc(50% - ${ring.r}px)`,
+              animation: `orbit-spin ${ring.spin}s linear infinite`,
+              animationDirection: ring.reverse ? "reverse" : "normal",
+            }}
+          />
+        ))}
 
-      {/* static, upright chips */}
-      {RINGS.map((ring) =>
-        ring.items.map((item, k) => {
-          const angle = (360 / ring.items.length) * k - 90;
-          return (
-            <div
-              key={item}
-              className="absolute left-1/2 top-1/2"
-              style={{
-                transform: `translate(-50%, -50%) rotate(${angle}deg) translateX(${ring.r}px) rotate(${-angle}deg)`,
-              }}
-            >
-              <span className="orbit-chip inline-block whitespace-nowrap rounded-full border border-white/12 bg-[#0a0712]/85 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wide text-white/70 backdrop-blur transition-colors hover:border-gold/50 hover:text-gold">
-                {item}
-              </span>
-            </div>
-          );
-        })
-      )}
+        {/* static, upright chips */}
+        {RINGS.map((ring) =>
+          ring.items.map((item, k) => {
+            const angle = (360 / ring.items.length) * k - 90;
+            return (
+              <div
+                key={item}
+                className="absolute left-1/2 top-1/2"
+                style={{
+                  transform: `translate(-50%, -50%) rotate(${angle}deg) translateX(${ring.r}px) rotate(${-angle}deg)`,
+                }}
+              >
+                <span className="orbit-chip inline-block whitespace-nowrap rounded-full border border-white/12 bg-[#0a0712]/85 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wide text-white/70 backdrop-blur transition-colors hover:border-gold/50 hover:text-gold">
+                  {item}
+                </span>
+              </div>
+            );
+          })
+        )}
 
-      {/* core */}
-      <div className="relative z-10 flex h-24 w-24 items-center justify-center rounded-full border border-gold/30 bg-gradient-to-br from-gold/20 to-violet/10 backdrop-blur">
-        <div className="absolute inset-0 animate-ping rounded-full border border-gold/20" />
-        <span className="font-display text-sm font-extrabold uppercase tracking-widest text-gold">
-          AI
-        </span>
+        {/* core */}
+        <div className="absolute left-1/2 top-1/2 z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-gold/30 bg-gradient-to-br from-gold/20 to-violet/10 backdrop-blur">
+          <div className="absolute inset-0 animate-ping rounded-full border border-gold/20" />
+          <span className="font-display text-sm font-extrabold uppercase tracking-widest text-gold">
+            AI
+          </span>
+        </div>
       </div>
 
       <style>{`

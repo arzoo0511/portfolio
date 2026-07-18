@@ -1,10 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, FileDown, Github, Linkedin } from "lucide-react";
 import { profile, socials } from "../data";
 import { Magnetic } from "../ui/Magnetic";
+import { FitText } from "../ui/FitText";
+
+// Three.js is only ever needed on the client, and shouldn't block the
+// initial paint of the rest of the hero — loaded lazily, after hydration.
+const LiquidFace = dynamic(() => import("../face/LiquidFace"), { ssr: false });
 
 /** Splits a word into individually-animated, hover-reactive letters. */
 function KineticWord({
@@ -67,6 +73,20 @@ export default function HeroNeo() {
         />
       </div>
 
+      {/* liquid-metal companion figure — morphs continuously and turns to
+          look at the cursor / nearby CTAs (device tilt on touch); drag to
+          orbit it manually. Purely decorative, positioned clear of content. */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute right-4 top-24 h-[130px] w-[130px] sm:right-8 sm:top-28 sm:h-[180px] sm:w-[180px] md:right-12 md:top-32 md:h-[260px] md:w-[260px] lg:h-[340px] lg:w-[340px]"
+      >
+        <div className="pointer-events-auto h-full w-full">
+          <LiquidFace className="h-full w-full" />
+        </div>
+      </motion.div>
+
       <div className="mx-auto w-full max-w-6xl">
         {/* status chip */}
         <motion.div
@@ -90,10 +110,10 @@ export default function HeroNeo() {
 
         {/* name */}
         <h1 className="font-display font-extrabold leading-[0.82] tracking-[-0.02em]">
-          <span className="block overflow-hidden text-[18vw] text-heading sm:text-[15vw] md:text-[12rem] lg:text-[13rem]">
+          <FitText className="text-[18vw] text-heading sm:text-[15vw] md:text-[12rem] lg:text-[13rem]">
             <KineticWord word="ARZOO" />
-          </span>
-          <span className="flex items-end overflow-hidden text-[18vw] sm:text-[15vw] md:text-[12rem] lg:text-[13rem]">
+          </FitText>
+          <FitText className="text-[18vw] sm:text-[15vw] md:text-[12rem] lg:text-[13rem]">
             {/* single element so background-clip:text has direct text to clip */}
             <motion.span
               initial={{ y: "110%" }}
@@ -112,7 +132,7 @@ export default function HeroNeo() {
             >
               .
             </motion.span>
-          </span>
+          </FitText>
         </h1>
 
         {/* rotating role + tagline */}
@@ -144,6 +164,7 @@ export default function HeroNeo() {
                 <a
                   href="#lab"
                   data-cursor="explore"
+                  data-gaze-target
                   className="group inline-flex items-center gap-2 rounded-full bg-heading px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#050308] transition-transform"
                 >
                   View Work
@@ -156,6 +177,7 @@ export default function HeroNeo() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="open"
+                  data-gaze-target
                   className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-white/80 transition-colors hover:bg-white/10"
                 >
                   <FileDown className="h-4 w-4" /> Résumé

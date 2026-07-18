@@ -21,7 +21,10 @@ export default function LeadershipNeo() {
           const Icon = ICONS[i % ICONS.length];
           return (
             <Reveal key={i} delay={i * 0.08}>
-              <div className="group relative overflow-hidden rounded-2xl border border-white/8 bg-white/[0.02] p-7 transition-all duration-300 hover:border-gold/25 hover:bg-white/[0.04]">
+              <div
+                onTouchStart={() => {}}
+                className="group relative overflow-hidden rounded-2xl border border-white/8 bg-white/[0.02] p-7 transition-all duration-300 hover:border-gold/25 hover:bg-white/[0.04] active:border-gold/25 active:bg-white/[0.04]"
+              >
                 <div className="pointer-events-none absolute -right-10 -top-10 text-white/[0.03] transition-colors group-hover:text-gold/10">
                   <Icon className="h-32 w-32" strokeWidth={1} />
                 </div>

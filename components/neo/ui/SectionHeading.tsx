@@ -1,7 +1,10 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { useInView } from "framer-motion";
 import { ScrambleText } from "./ScrambleText";
 import { Reveal } from "./Reveal";
+import { useSound } from "../useSound";
 
 type Props = {
   index: string;
@@ -12,8 +15,17 @@ type Props = {
 
 /** SectionHeading — a numbered kicker + decoding display title on a hairline. */
 export function SectionHeading({ index, kicker, title, className }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-20% 0px" });
+  const { playReveal } = useSound();
+
+  useEffect(() => {
+    if (inView) playReveal();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView]);
+
   return (
-    <div className={className}>
+    <div ref={ref} className={className}>
       <Reveal>
         <div className="mb-5 flex items-center gap-4">
           <span className="font-mono text-xs tracking-[0.3em] text-gold/80">

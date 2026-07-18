@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useDeviceTilt } from "./useDeviceTilt";
+import { getPerfTier } from "./usePerfTier";
 
 /**
  * LiquidBackground — a full-viewport WebGL fragment shader that renders
@@ -119,9 +121,40 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
   return sh;
 }
 
+type GLState = {
+  w: number;
+  h: number;
+  dpr: number;
+  mouseX: number;
+  mouseY: number;
+  tgtX: number;
+  tgtY: number;
+  active: number;
+  tgtActive: number;
+  scroll: number;
+};
+
 export default function LiquidBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(false);
+  const stateRef = useRef<GLState | null>(null);
+  const touchActiveRef = useRef(false);
+  const { tilt } = useDeviceTilt();
+
+  // On touch devices, phone tilt drives the cursor-warmth glow when no real
+  // touch is active — pointermove during an actual drag still takes over
+  // immediately below, so a deliberate touch always feels more present.
+  useEffect(() => {
+    const s = stateRef.current;
+    if (!s || touchActiveRef.current) return;
+    const dpr = s.dpr || 1;
+    const screenX = (0.5 + tilt.x * 0.35) * window.innerWidth;
+    const clientY = (0.5 - tilt.y * 0.35) * window.innerHeight;
+    s.tgtX = screenX * dpr;
+    s.tgtY = (window.innerHeight - clientY) * dpr;
+    s.tgtActive = Math.min(0.7, Math.hypot(tilt.x, tilt.y) * 0.7);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tilt.x, tilt.y]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -181,7 +214,7 @@ export default function LiquidBackground() {
     const uMouseActive = gl.getUniformLocation(prog, "uMouseActive");
     const uScroll = gl.getUniformLocation(prog, "uScroll");
 
-    const state = {
+    const state: GLState = {
       w: 0,
       h: 0,
       dpr: 1,
@@ -193,9 +226,11 @@ export default function LiquidBackground() {
       tgtActive: 0,
       scroll: 0,
     };
+    stateRef.current = state;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dprCap = getPerfTier() === "low" ? 1 : 1.5;
+      const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
       const w = Math.floor(window.innerWidth * dpr);
       const h = Math.floor(window.innerHeight * dpr);
       if (w === state.w && h === state.h && dpr === state.dpr) return;
@@ -217,6 +252,13 @@ export default function LiquidBackground() {
       state.tgtY = (window.innerHeight - e.clientY) * state.dpr; // flip Y for GL
       state.tgtActive = 1;
     };
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "touch") touchActiveRef.current = true;
+      onMove(e);
+    };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerType === "touch") touchActiveRef.current = false;
+    };
     const onLeave = () => {
       state.tgtActive = 0;
     };
@@ -227,7 +269,9 @@ export default function LiquidBackground() {
 
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointerup", onUp, { passive: true });
+    window.addEventListener("pointercancel", onUp, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -235,11 +279,16 @@ export default function LiquidBackground() {
     let raf = 0;
     let running = true;
     const start = performance.now();
-    let last = start;
+    let frameCount = 0;
 
     const render = (now: number) => {
       if (!running) return;
       raf = requestAnimationFrame(render);
+
+      // on low-end devices, halve the effective frame rate rather than the
+      // resolution alone — an ambient background doesn't need 60fps
+      frameCount++;
+      if (getPerfTier() === "low" && frameCount % 2 === 0) return;
 
       // ~stop time in reduced motion (draw a pleasant static frame)
       const time = reduced ? 12.0 : (now - start) / 1000;
@@ -258,7 +307,6 @@ export default function LiquidBackground() {
       gl.uniform1f(uScroll, state.scroll);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-      last = now;
       if (reduced) running = false; // one frame is enough
     };
     raf = requestAnimationFrame(render);
@@ -277,9 +325,12 @@ export default function LiquidBackground() {
     return () => {
       running = false;
       cancelAnimationFrame(raf);
+      stateRef.current = null;
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", onMove);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVis);

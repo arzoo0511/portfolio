@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Magnetic } from "./ui/Magnetic";
 import { profile } from "./data";
+import SoundToggle from "./SoundToggle";
 
 const LINKS = [
   { href: "#about", label: "About" },
@@ -81,6 +82,7 @@ export default function NavbarNeo() {
                 Contact
               </a>
             </Magnetic>
+            <SoundToggle />
             <button
               onClick={() => setOpen(true)}
               className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white/70 md:hidden"

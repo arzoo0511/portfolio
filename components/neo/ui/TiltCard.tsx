@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, ReactNode } from "react";
+import { useEffect, useRef, ReactNode } from "react";
 import {
   motion,
   useMotionValue,
@@ -9,6 +9,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
+import { useDeviceTilt } from "../useDeviceTilt";
 
 type Props = {
   children: ReactNode;
@@ -17,12 +18,32 @@ type Props = {
   glare?: boolean;
 };
 
-/** TiltCard — 3D parallax tilt toward the cursor with a moving holographic glare. */
+/**
+ * TiltCard — 3D parallax tilt toward the cursor with a moving holographic
+ * glare. On touch devices, phone tilt drives the same effect ambiently
+ * (previously this only reacted to an active finger-drag across the card,
+ * which visitors rarely do) — a real drag on the card still takes priority
+ * while it's happening.
+ */
 export function TiltCard({ children, className, max = 10, glare = true }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const isTouchRef = useRef(false);
+  const draggingRef = useRef(false);
+  const { tilt } = useDeviceTilt();
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
+
+  useEffect(() => {
+    isTouchRef.current = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  }, []);
+
+  useEffect(() => {
+    if (reduce || !isTouchRef.current || draggingRef.current) return;
+    px.set(Math.min(1, Math.max(0, 0.5 + tilt.x * 0.45)));
+    py.set(Math.min(1, Math.max(0, 0.5 + tilt.y * 0.45)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tilt.x, tilt.y, reduce]);
 
   const rx = useSpring(useTransform(py, [0, 1], [max, -max]), {
     stiffness: 200,
@@ -40,13 +61,20 @@ export function TiltCard({ children, className, max = 10, glare = true }: Props)
 
   const onMove = (e: React.PointerEvent) => {
     if (reduce || !ref.current) return;
+    if (e.pointerType === "touch") draggingRef.current = true;
     const r = ref.current.getBoundingClientRect();
     px.set((e.clientX - r.left) / r.width);
     py.set((e.clientY - r.top) / r.height);
   };
   const reset = () => {
-    px.set(0.5);
-    py.set(0.5);
+    draggingRef.current = false;
+    if (isTouchRef.current) {
+      px.set(Math.min(1, Math.max(0, 0.5 + tilt.x * 0.45)));
+      py.set(Math.min(1, Math.max(0, 0.5 + tilt.y * 0.45)));
+    } else {
+      px.set(0.5);
+      py.set(0.5);
+    }
   };
 
   return (
@@ -54,6 +82,9 @@ export function TiltCard({ children, className, max = 10, glare = true }: Props)
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={reset}
+      onPointerUp={reset}
+      whileTap={reduce ? undefined : { scale: 0.97 }}
+      transition={{ type: "spring", stiffness: 380, damping: 26 }}
       style={{
         rotateX: reduce ? 0 : rx,
         rotateY: reduce ? 0 : ry,
