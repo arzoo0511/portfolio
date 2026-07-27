@@ -34,8 +34,7 @@ export default function AboutNeo() {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                // PLACEHOLDER: add /public/avatar.jpg and set profile.avatar
-                <div className="marker-dot relative flex h-full w-full flex-col items-center justify-center">
+                <div className="marker-dot relative flex h-full w-full flex-col items-center justify-center overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-br from-violet/10 via-transparent to-cyan/10" />
                   <motion.div
                     animate={{ y: ["-45%", "45%"] }}
@@ -47,16 +46,46 @@ export default function AboutNeo() {
                     }}
                     className="absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-gold/20 to-transparent blur-sm"
                   />
-                  <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-white/15 bg-white/5">
+
+                  {/* radar scan rings */}
+                  <motion.span
+                    aria-hidden
+                    animate={{ scale: [1, 1.9], opacity: [0.5, 0] }}
+                    transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut" }}
+                    className="absolute h-28 w-28 rounded-full border border-cyan/40"
+                  />
+                  <motion.span
+                    aria-hidden
+                    animate={{ scale: [1, 1.9], opacity: [0.5, 0] }}
+                    transition={{
+                      duration: 2.6,
+                      repeat: Infinity,
+                      ease: "easeOut",
+                      delay: 1.3,
+                    }}
+                    className="absolute h-28 w-28 rounded-full border border-gold/40"
+                  />
+                  <motion.span
+                    aria-hidden
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+                    className="absolute h-32 w-32 rounded-full border border-dashed border-white/10"
+                  />
+
+                  <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-white/15 bg-white/5 backdrop-blur-sm">
                     <span className="font-display text-3xl font-extrabold text-white/70">
                       AR
                     </span>
                   </div>
-                  <p className="relative mt-6 max-w-[70%] text-center font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-white/35">
-                    drop your headshot at
-                    <br />
-                    <span className="text-gold/70">/public/avatar.jpg</span>
-                  </p>
+
+                  {/* telemetry readout, in place of a photo */}
+                  <div className="relative mt-7 flex flex-col items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.25em] text-white/35">
+                    <div className="flex items-center gap-2">
+                      <span className="h-1 w-1 animate-pulse rounded-full bg-emerald-400" />
+                      <span>identity · online</span>
+                    </div>
+                    <span className="text-white/25">{profile.location}</span>
+                  </div>
                 </div>
               )}
               <div className="absolute bottom-3 left-3 rounded-full border border-white/10 bg-black/40 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/50 backdrop-blur">
