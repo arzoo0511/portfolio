@@ -12,12 +12,12 @@ export const profile = {
   roles: [
     "AI / ML Engineer",
     "Autonomous Systems",
-    "On-Device Intelligence",
-    "RL & Agentic AI",
+    "Agentic Architectures",
+    "RL & deep learning AI",
     "Applied Researcher",
   ],
   tagline:
-    "I build intelligent systems that see, listen and decide — from BEV perception for self-driving to fully offline in-cabin voice assistants and self-critiquing trading agents.",
+    "I build intelligent systems that see, listen and decide ,from BEV perception for self-driving to fully offline in-cabin voice assistants and self-critiquing trading agents.",
   location: "Delhi, India",
   status: "Available for opportunities",
   // PLACEHOLDER: drop a square headshot at /public/avatar.jpg and set this to "/avatar.jpg"
@@ -26,7 +26,7 @@ export const profile = {
   phone: "+91 70109 24877",
   // PLACEHOLDER: swap for your hosted resume if you like; this is your current Drive link
   resumeUrl:
-    "https://drive.google.com/file/d/1PIT2freE4uA_w94pmweuOONkI74O2kCn/view?usp=drive_link",
+    "https://drive.google.com/file/d/1Eha-ilrtOC7ZUtgOe7txIuATQn42wwrl/view?usp=sharing",
 };
 
 export const socials = {
@@ -124,7 +124,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "SCAAT",
+    name: "SCAATA",
     tag: "Self-Critiquing Autonomous Algorithmic Trading Agent",
     blurb:
       "An end-to-end reinforcement-learning trading pipeline across 6 equities. LLMs scraped and normalised 79 algorithmic strategies into a 245,000-sample expert dataset, then a RecurrentPPO agent was warm-started via imitation learning.",
@@ -147,7 +147,7 @@ export const projects: Project[] = [
     name: "PATHS",
     tag: "Predictive AI Traffic Handling System",
     blurb:
-      "A real-time CCTV pipeline for vehicle detection, traffic forecasting and violation analytics — built for chaotic urban roads.",
+      "A real-time CCTV pipeline for vehicle detection, traffic forecasting and violation analytics ,built for chaotic urban roads.",
     stack: ["YOLOv8", "TensorFlow", "OpenCV", "Pandas", "Scikit-learn"],
     metrics: [{ k: "#26", v: "of 500+ teams · SIH" }],
     links: [
@@ -192,7 +192,7 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
-    title: "SCAAT: A Self-Critiquing Autonomous Algorithmic Trading Agent",
+    title: "SCAATA: A Self-Critiquing Autonomous Algorithmic Trading Agent",
     venue: "IEEE FMLDS 2026 · Japan",
     status: "accepted",
     year: "2026",

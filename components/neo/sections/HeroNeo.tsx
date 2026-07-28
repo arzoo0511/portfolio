@@ -6,6 +6,7 @@ import { ArrowUpRight, FileDown, Github, Linkedin } from "lucide-react";
 import { profile, socials } from "../data";
 import { Magnetic } from "../ui/Magnetic";
 import { FitText } from "../ui/FitText";
+import { SignalPanel } from "../ui/SignalPanel";
 
 /** Splits a word into individually-animated, hover-reactive letters. */
 function KineticWord({
@@ -136,6 +137,14 @@ export default function HeroNeo() {
             <p className="text-base leading-relaxed text-white/65 md:text-lg">
               {profile.tagline}
             </p>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.55 }}
+              className="mt-6"
+            >
+              <SignalPanel />
+            </motion.div>
           </div>
 
           {/* CTAs */}
