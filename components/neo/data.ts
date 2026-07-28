@@ -20,8 +20,7 @@ export const profile = {
     "I build intelligent systems that see, listen and decide ,from BEV perception for self-driving to fully offline in-cabin voice assistants and self-critiquing trading agents.",
   location: "Delhi, India",
   status: "Available for opportunities",
-  // PLACEHOLDER: drop a square headshot at /public/avatar.jpg and set this to "/avatar.jpg"
-  avatar: null as string | null,
+  avatar: "/avatar.jpg" as string | null,
   email: "arzoorai26@gmail.com",
   phone: "+91 70109 24877",
   // PLACEHOLDER: swap for your hosted resume if you like; this is your current Drive link
