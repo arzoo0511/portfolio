@@ -6,20 +6,22 @@
 
 export const profile = {
   name: "Arzoo Rai",
-  first: "ARZOO",
-  last: "RAI",
+  first: "Arzoo",
+  last: "Rai",
+  title: "AI / ML Engineer",
   // Rotating roles shown in the hero
   roles: [
     "AI / ML Engineer",
     "Autonomous Systems",
     "Agentic Architectures",
-    "RL & deep learning AI",
+    "RL & Deep Learning",
     "Applied Researcher",
   ],
   tagline:
-    "I build intelligent systems that see, listen and decide ,from BEV perception for self-driving to fully offline in-cabin voice assistants and self-critiquing trading agents.",
+    "I build intelligent systems that see, listen and decide — from BEV perception for self-driving cars to fully offline in-cabin voice assistants and self-critiquing trading agents.",
   location: "Delhi, India",
   status: "Available for opportunities",
+  currently: "AI Technology Intern @ Deloitte",
   avatar: "/avatar.jpg" as string | null,
   email: "arzoorai26@gmail.com",
   phone: "+91 70109 24877",
@@ -35,6 +37,17 @@ export const socials = {
   leetcode: "https://leetcode.com/u/e23cseu2419/",
   medium: "https://medium.com/@arzoorai26",
   email: "mailto:arzoorai26@gmail.com",
+};
+
+// GitHub username used for the live contribution graph
+export const github = {
+  username: "arzoo0511",
+};
+
+// This portfolio's own source repo (for the "star this repo" banner)
+export const repo = {
+  url: "https://github.com/arzoo0511/portfolio",
+  label: "Star this portfolio on GitHub",
 };
 
 export const education = {
@@ -58,6 +71,7 @@ export const stats = [
 export type Experience = {
   role: string;
   company: string;
+  companyUrl?: string;
   window: string;
   location?: string;
   current?: boolean;
@@ -116,7 +130,6 @@ export type Project = {
   stack: string[];
   metrics?: { k: string; v: string }[];
   links: { label: string; href: string }[];
-  accent: "gold" | "violet" | "cyan" | "magenta";
   featured?: boolean;
   award?: string;
 };
@@ -138,7 +151,6 @@ export const projects: Project[] = [
       { label: "GitHub", href: socials.github },
       { label: "Paper", href: "https://www.overleaf.com/read/pdpqzkdmvfzr#bf66fe" },
     ],
-    accent: "gold",
     featured: true,
     award: "Accepted — IEEE FMLDS 2026, Japan",
   },
@@ -146,14 +158,14 @@ export const projects: Project[] = [
     name: "PATHS",
     tag: "Predictive AI Traffic Handling System",
     blurb:
-      "A real-time CCTV pipeline for vehicle detection, traffic forecasting and violation analytics ,built for chaotic urban roads.",
+      "A real-time CCTV pipeline for vehicle detection, traffic forecasting and violation analytics — built for chaotic urban roads.",
     stack: ["YOLOv8", "TensorFlow", "OpenCV", "Pandas", "Scikit-learn"],
     metrics: [{ k: "#26", v: "of 500+ teams · SIH" }],
     links: [
       { label: "GitHub", href: socials.github },
       { label: "Paper", href: "https://www.overleaf.com/read/fvzcjrhxqbqc#eb9094" },
     ],
-    accent: "cyan",
+    featured: true,
   },
   {
     name: "EcoPlay",
@@ -167,7 +179,7 @@ export const projects: Project[] = [
       { k: "7", v: "mentors" },
     ],
     links: [{ label: "GitHub", href: "https://github.com/arzoo0511/ecoplay.git" }],
-    accent: "violet",
+    featured: true,
   },
   {
     name: "Volatility-Adaptive Candlesticks",
@@ -176,7 +188,6 @@ export const projects: Project[] = [
       "Heikin-Ashi preprocessing adapts to volatility regimes, then a Random Forest classifier evaluates candlestick-pattern predictiveness.",
     stack: ["Python", "Heikin-Ashi", "Random Forest", "Scikit-learn"],
     links: [{ label: "Paper", href: socials.github }],
-    accent: "magenta",
     award: "Under review — ICCET 2026",
   },
 ];
@@ -233,8 +244,7 @@ export const blog: BlogPost[] = [
       "The start of a research journey into how agentic architectures make trading systems smarter, more adaptive and more autonomous.",
   },
   {
-    title:
-      "From Regional to Global: Spherical Graph Neural Networks for Weather Forecasting",
+    title: "From Regional to Global: Spherical Graph Neural Networks for Weather Forecasting",
     date: "Feb 2026",
     readTime: "8 min",
     category: "Deep Dive",
@@ -268,15 +278,13 @@ export const leadership = [
   },
 ];
 
-export const skills: { group: string; accent: Project["accent"]; items: string[] }[] = [
+export const skills: { group: string; items: string[] }[] = [
   {
     group: "Languages",
-    accent: "cyan",
     items: ["Python", "Java", "C++", "JavaScript", "TypeScript", "SQL"],
   },
   {
     group: "ML / AI",
-    accent: "gold",
     items: [
       "PyTorch",
       "TensorFlow",
@@ -295,12 +303,10 @@ export const skills: { group: string; accent: Project["accent"]; items: string[]
   },
   {
     group: "Backend & Data",
-    accent: "violet",
     items: ["FastAPI", "Flask", "Node.js", "React.js", "PostgreSQL", "MySQL", "SQLite"],
   },
   {
     group: "Tooling",
-    accent: "magenta",
     items: [
       "Git",
       "Docker",
@@ -333,11 +339,3 @@ export const marquee = [
   "Piper TTS",
   "XGBoost",
 ];
-
-// Accent hex map — kept in sync with globals.css
-export const ACCENT: Record<Project["accent"], string> = {
-  gold: "#e8c88a",
-  violet: "#a78bfa",
-  cyan: "#4fe0e6",
-  magenta: "#f472b6",
-};

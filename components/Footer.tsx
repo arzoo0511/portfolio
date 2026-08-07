@@ -1,48 +1,24 @@
-import { Github, Linkedin, Mail } from 'lucide-react';
-import Link from 'next/link';
+import { repo } from "@/lib/data";
 
-export function Footer() {
-    return (
-        <footer
-            id="contact"
-            className="border-t border-border-subtle bg-background/50 backdrop-blur-sm py-12 mt-24"
+export default function Footer() {
+  return (
+    <footer className="border-t border-[var(--color-border)] px-6 py-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 text-center">
+        <p className="text-sm italic text-[var(--color-muted)]">
+          &ldquo;Nothing is perfect — but you can make it better.&rdquo;
+        </p>
+        <p className="font-mono text-xs text-[var(--color-muted)]">
+          Designed &amp; built by Arzoo Rai · {new Date().getFullYear()}
+        </p>
+        <a
+          href={repo.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs text-[var(--color-accent-deep)] hover:underline"
         >
-            <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-                
-                <div className="text-sm text-foreground/60 font-mono">
-                    © {new Date().getFullYear()} Quant Developer. All rights reserved.
-                </div>
-
-                <div className="flex items-center gap-6">
-                    
-                    <Link
-                        href="https://github.com/yourgithub"
-                        target="_blank"
-                        className="text-foreground/60 hover:text-accent-blue transition-colors"
-                    >
-                        <Github className="w-5 h-5" />
-                        <span className="sr-only">GitHub</span>
-                    </Link>
-
-                    <Link
-                        href="https://linkedin.com/in/yourlinkedin"
-                        target="_blank"
-                        className="text-foreground/60 hover:text-accent-blue transition-colors"
-                    >
-                        <Linkedin className="w-5 h-5" />
-                        <span className="sr-only">LinkedIn</span>
-                    </Link>
-
-                    <Link
-                        href="mailto:your@email.com"
-                        className="text-foreground/60 hover:text-accent-blue transition-colors"
-                    >
-                        <Mail className="w-5 h-5" />
-                        <span className="sr-only">Email</span>
-                    </Link>
-
-                </div>
-            </div>
-        </footer>
-    );
+          View source on GitHub
+        </a>
+      </div>
+    </footer>
+  );
 }

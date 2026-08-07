@@ -1,27 +1,31 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   ARZOO RAI — NEURAL SYSTEM  ·  design tokens
+   ARZOO RAI — PORTFOLIO
+   Light, baby-blue / pastel design tokens
    ========================================================================== */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-heading: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Syne", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* deep space */
-  --color-ink: #050308;
-  --color-ink-2: #0a0712;
-  --color-foreground: #c9c4d6;
-  --color-heading: #f4f1fb;
+  /* base */
+  --color-bg: #fafaf8;
+  --color-bg-alt: #f2f8fb;
+  --color-surface: #ffffff;
+  --color-ink: #23262b;
+  --color-heading: #1b1e23;
+  --color-foreground: #4b5058;
+  --color-muted: #7c828c;
 
-  /* aurora accents */
-  --color-gold: #e8c88a;
-  --color-violet: #a78bfa;
-  --color-cyan: #4fe0e6;
-  --color-magenta: #f472b6;
+  /* baby blue — the one accent */
+  --color-accent: #8fcbe8;
+  --color-accent-deep: #2f7ea6;
+  --color-accent-tint: #eaf6fc;
+  --color-accent-line: #bfe3f3;
 
-  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line: #e7ecef;
+  --color-border: #e6ecef;
 }
 
 /* ==========================================================================
@@ -34,177 +38,112 @@ html {
 }
 
 body {
-  background: var(--color-ink);
+  background: var(--color-bg);
   color: var(--color-foreground);
   overflow-x: hidden;
 }
 
-/* custom cursor: hide native only on precise pointers once JS marks the body */
-@media (hover: hover) and (pointer: fine) {
-  body.cursor-hidden,
-  body.cursor-hidden * {
-    cursor: none !important;
-  }
-}
-
 ::selection {
-  background: rgba(232, 200, 138, 0.28);
-  color: #fff;
+  background: rgba(143, 203, 232, 0.45);
+  color: #1b1e23;
 }
 
-/* thin custom scrollbar */
+/* thin scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #050308;
+  background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #a78bfa55, #4fe0e655);
+  background: #cfe8f4;
   border-radius: 99px;
-  border: 2px solid #050308;
+  border: 2px solid var(--color-bg);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #a78bfa99, #4fe0e699);
+  background: #9fd2ea;
 }
 
 /* ==========================================================================
    utilities
    ========================================================================== */
 @layer utilities {
-  .font-display {
-    font-family: var(--font-display), var(--font-heading), sans-serif;
+  .card-dashed {
+    background: var(--color-surface);
+    border: 1.5px dashed var(--color-accent-line);
+    border-radius: 16px;
   }
 
-  .glass {
-    background: rgba(14, 10, 24, 0.55);
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  .card-solid {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
   }
 
-  .glass-soft {
-    background: rgba(255, 255, 255, 0.035);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .text-aurora {
-    background: linear-gradient(
-      100deg,
-      #e8c88a 0%,
-      #f472b6 28%,
-      #a78bfa 55%,
-      #4fe0e6 82%,
-      #e8c88a 100%
-    );
-    background-size: 260% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: aurora-pan 9s linear infinite;
-  }
-
-  .text-stroke {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
-    color: transparent;
-  }
-
-  .grain {
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    opacity: 0.05;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .vignette {
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background: radial-gradient(
-      120% 120% at 50% 45%,
-      transparent 55%,
-      rgba(0, 0, 0, 0.55) 100%
-    );
-  }
-
-  .glow-gold {
-    box-shadow: 0 0 40px -8px rgba(232, 200, 138, 0.55);
-  }
-  .glow-violet {
-    box-shadow: 0 0 40px -8px rgba(167, 139, 250, 0.55);
-  }
-  .glow-cyan {
-    box-shadow: 0 0 40px -8px rgba(79, 224, 230, 0.55);
+  .pill {
+    border-radius: 999px;
+    background: var(--color-accent-tint);
+    color: var(--color-accent-deep);
+    border: 1px solid var(--color-accent-line);
   }
 
   .hairline {
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--color-border);
   }
 
-  .marker-dot {
-    background-image: radial-gradient(
-      rgba(255, 255, 255, 0.14) 1px,
-      transparent 1px
-    );
+  .dotgrid {
+    background-image: radial-gradient(rgba(47, 126, 166, 0.14) 1px, transparent 1px);
     background-size: 22px 22px;
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(100deg, #2f7ea6 0%, #8fcbe8 60%, #b7e4f5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
 /* ==========================================================================
    keyframes
    ========================================================================== */
-@keyframes aurora-pan {
-  to {
-    background-position: 260% center;
-  }
-}
-
 @keyframes float-slow {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-14px);
+    transform: translateY(-10px);
   }
 }
 .animate-float-slow {
-  animation: float-slow 7s ease-in-out infinite;
+  animation: float-slow 6s ease-in-out infinite;
 }
 
-@keyframes spin-slow {
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
-.animate-spin-slow {
-  animation: spin-slow 40s linear infinite;
-}
-
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.6);
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
 }
 
-@keyframes shimmer-sweep {
-  100% {
-    transform: translateX(200%);
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
   }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee-scroll 32s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -216,12 +155,4 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* forced-still (?still=1) — freeze motion for snapshot capture */
-.still *,
-.still *::before,
-.still *::after {
-  animation: none !important;
-  transition: none !important;
 }

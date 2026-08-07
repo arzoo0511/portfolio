@@ -1,70 +1,93 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { experience } from "@/lib/data";
+import SectionHeading from "./SectionHeading";
+import ContributionGraph from "./ContributionGraph";
 
-const experience = [
-    {
-        role: "Quantitative Developer Intern",
-        company: "Citadel / Two Sigma Style Firm",
-        period: "May 2025 - Aug 2025",
-        desc: "Optimized execution algorithms reducing latency by 15ms. Implemented a backtesting engine for high-frequency strategies using C++ and Python bindings."
-    },
-    {
-        role: "AI Research Fellow",
-        company: "Top University Lab",
-        period: "Jan 2024 - Present",
-        desc: "Conducting research on retrieval-augmented generation for financial documents. Published findings on reducing hallucination rates in domain-specific questions."
-    },
-    {
-        role: "Full Stack Engineer",
-        company: "Early Stage Fintech",
-        period: "Jun 2023 - Dec 2023",
-        desc: "Architected a real-time market dashboard processing 50k+ messages/sec via WebSocket. Built microservices for data ingestion using Go and Kafka."
-    }
-];
+export default function Experience() {
+  const [open, setOpen] = useState<number>(0);
 
-export function Experience() {
-    return (
-        <section id="experience" className="py-24 px-6 bg-background">
-            <div className="max-w-4xl mx-auto">
-                <h2 className="text-3xl md:text-4xl font-heading font-bold text-heading mb-16 px-4">
-                    Experience
-                </h2>
+  return (
+    <section id="experience" className="px-6 py-16 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading eyebrow="Career" title="Work Experience" />
 
-                <div className="relative border-l-2 border-border-subtle ml-6 md:ml-12 space-y-12">
-                    {experience.map((item, idx) => (
-                        <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, margin: "-100px" }}
-                            transition={{ delay: idx * 0.1 }}
-                            className="relative pl-8 md:pl-12 pr-4"
-                        >
-                            {/* Timeline Dot */}
-                            <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-accent-blue border-4 border-white shadow-sm" />
+        <div className="space-y-4">
+          {experience.map((job, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={job.company} className="card-solid overflow-hidden">
+                <button
+                  onClick={() => setOpen(isOpen ? -1 : i)}
+                  className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-heading text-base font-semibold text-[var(--color-heading)]">
+                        {job.role}
+                      </h3>
+                      <span className="text-[var(--color-muted)]">·</span>
+                      <span className="text-sm font-medium text-[var(--color-accent-deep)]">
+                        {job.company}
+                      </span>
+                      {job.current && (
+                        <span className="pill px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+                          Active
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 font-mono text-xs text-[var(--color-muted)]">
+                      {job.window}
+                      {job.location ? ` · ${job.location}` : ""}
+                    </p>
+                  </div>
+                  <ChevronDown
+                    className={`h-5 w-5 shrink-0 text-[var(--color-muted)] transition-transform ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
 
-                            <div className="bg-white p-6 rounded-xl border border-border-subtle shadow-sm hover:shadow-md transition-shadow">
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                                    <h3 className="text-xl font-heading font-bold text-heading">{item.role}</h3>
-                                    <span className="text-xs font-mono font-medium px-2 py-1 bg-gray-100 rounded text-foreground/60">
-                                        {item.period}
-                                    </span>
-                                </div>
+                {isOpen && (
+                  <div className="border-t border-dashed border-[var(--color-accent-line)] px-5 pb-5 pt-4">
+                    <p className="text-sm leading-relaxed text-[var(--color-foreground)]">
+                      {job.summary}
+                    </p>
+                    <div className="mt-4 space-y-4">
+                      {job.highlights.map((h) => (
+                        <div key={h.title}>
+                          <h4 className="text-sm font-semibold text-[var(--color-ink)]">
+                            {h.title}
+                          </h4>
+                          <p className="mt-1 text-sm leading-relaxed text-[var(--color-foreground)]">
+                            {h.body}
+                          </p>
+                          <div className="mt-2 flex flex-wrap gap-1.5">
+                            {h.stack.map((s) => (
+                              <span
+                                key={s}
+                                className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-alt)] px-2 py-0.5 font-mono text-[11px] text-[var(--color-muted)]"
+                              >
+                                {s}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
 
-                                <div className="text-emerald-600 font-medium text-sm mb-4 flex items-center gap-2">
-                                    <Briefcase className="w-4 h-4" /> {item.company}
-                                </div>
-
-                                <p className="text-foreground/70 leading-relaxed text-sm">
-                                    {item.desc}
-                                </p>
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+        <div className="mt-6">
+          <ContributionGraph />
+        </div>
+      </div>
+    </section>
+  );
 }

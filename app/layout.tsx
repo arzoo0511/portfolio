@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import StarBanner from "@/components/StarBanner";
+import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "Arzoo Rai — AI / ML Engineer",
   description:
-    "The neural interface of Arzoo Rai — AI/ML engineer building intelligent systems: BEV perception for autonomous driving, on-device voice assistants, and self-critiquing RL trading agents.",
+    "Portfolio of Arzoo Rai — AI/ML engineer building intelligent systems: BEV perception for autonomous driving, on-device voice assistants, and self-critiquing RL trading agents.",
   metadataBase: new URL("https://arzoorai.dev"),
   openGraph: {
     title: "Arzoo Rai — AI / ML Engineer",
@@ -15,13 +17,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050308",
+  themeColor: "#fafaf8",
 };
 
 // Loaded at runtime via <link> (React 19 hoists these to <head>) so the build
 // never blocks on a font-server fetch.
 const FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap";
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap";
 
 export default function RootLayout({
   children,
@@ -39,7 +41,11 @@ export default function RootLayout({
         />
         <link rel="stylesheet" href={FONTS_HREF} />
       </head>
-      <body className="antialiased bg-ink text-foreground">{children}</body>
+      <body className="antialiased bg-[var(--color-bg)] text-[var(--color-foreground)] font-sans">
+        <StarBanner />
+        <Navbar />
+        {children}
+      </body>
     </html>
   );
 }
