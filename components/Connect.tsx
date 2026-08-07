@@ -1,13 +1,14 @@
-import { Github, Linkedin, Mail, FileText, Code2 } from "lucide-react";
+import { Github, Linkedin, Mail, FileText, Code2, ArrowUpRight } from "lucide-react";
 import { profile, socials } from "@/lib/data";
+import SectionHeading from "./SectionHeading";
 
 const links = [
-  { label: "GitHub", href: socials.github, icon: Github },
-  { label: "LinkedIn", href: socials.linkedin, icon: Linkedin },
-  { label: "LeetCode", href: socials.leetcode, icon: Code2 },
-  { label: "Codolio", href: socials.codolio, icon: Code2 },
-  { label: "Medium", href: socials.medium, icon: FileText },
-  { label: "Email", href: socials.email, icon: Mail },
+  { label: "GitHub", handle: "@arzoo0511", href: socials.github, icon: Github },
+  { label: "LinkedIn", handle: "arzoo-rai", href: socials.linkedin, icon: Linkedin },
+  { label: "LeetCode", handle: "e23cseu2419", href: socials.leetcode, icon: Code2 },
+  { label: "Codolio", handle: "arzoo0511", href: socials.codolio, icon: Code2 },
+  { label: "Medium", handle: "@arzoorai26", href: socials.medium, icon: FileText },
+  { label: "Email", handle: profile.email, href: socials.email, icon: Mail },
 ];
 
 export default function Connect() {
@@ -16,37 +17,37 @@ export default function Connect() {
       id="connect"
       className="border-t border-[var(--color-border)] bg-[var(--color-bg-alt)] px-6 py-16 md:py-20"
     >
-      <div className="mx-auto max-w-6xl text-center">
-        <h2 className="font-heading text-2xl font-bold tracking-tight text-[var(--color-heading)] sm:text-3xl">
-          Let&apos;s Connect
-        </h2>
-        <p className="mx-auto mt-2 max-w-md text-sm text-[var(--color-muted)] sm:text-base">
-          Feel free to reach out through any of these platforms
-        </p>
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          eyebrow="Get in touch"
+          title="Let's Connect"
+          subtitle="Feel free to reach out through any of these platforms."
+        />
 
-        <div className="mx-auto mt-8 flex max-w-2xl flex-wrap justify-center gap-3">
-          {links.map(({ label, href, icon: Icon }) => (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {links.map(({ label, handle, href, icon: Icon }) => (
             <a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-accent-line)] hover:bg-[var(--color-accent-tint)] hover:text-[var(--color-accent-deep)]"
+              className="card-dashed group flex items-center gap-3 p-4 transition-colors hover:border-[var(--color-accent-line)] hover:bg-[var(--color-accent-tint)]/40"
             >
-              <Icon className="h-4 w-4" /> {label}
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-tint)] text-[var(--color-accent-deep)]">
+                <Icon className="h-[18px] w-[18px]" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold text-[var(--color-heading)]">
+                  {label}
+                </span>
+                <span className="block truncate font-mono text-xs text-[var(--color-muted)]">
+                  {handle}
+                </span>
+              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--color-muted)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent-deep)]" />
             </a>
           ))}
         </div>
-
-        <a
-          href={socials.email}
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-[#173444] transition-transform hover:scale-[1.03] hover:brightness-105"
-        >
-          <Mail className="h-4 w-4" /> Email Me
-        </a>
-        <p className="mt-3 font-mono text-xs text-[var(--color-muted)]">
-          {profile.email}
-        </p>
       </div>
     </section>
   );

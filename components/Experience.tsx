@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ChevronDown } from "lucide-react";
-import { experience } from "@/lib/data";
+import { experience, logoUrl } from "@/lib/data";
 import SectionHeading from "./SectionHeading";
 import ContributionGraph from "./ContributionGraph";
 
@@ -21,9 +22,22 @@ export default function Experience() {
               <div key={job.company} className="card-solid overflow-hidden">
                 <button
                   onClick={() => setOpen(isOpen ? -1 : i)}
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                  className="flex w-full items-center gap-4 p-5 text-left"
                 >
-                  <div className="min-w-0">
+                  {job.logoDomain && (
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
+                      <Image
+                        src={logoUrl(job.logoDomain, 64)}
+                        alt={`${job.company} logo`}
+                        width={24}
+                        height={24}
+                        unoptimized
+                        className="h-6 w-6 object-contain"
+                      />
+                    </span>
+                  )}
+
+                  <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="font-heading text-base font-semibold text-[var(--color-heading)]">
                         {job.role}

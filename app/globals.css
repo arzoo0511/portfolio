@@ -5,8 +5,8 @@
    Light, baby-blue / pastel design tokens
    ========================================================================== */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-heading: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "EB Garamond", "Garamond", Baskerville, "Times New Roman", serif;
+  --font-heading: "Libre Baskerville", Baskerville, Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* base */

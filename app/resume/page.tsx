@@ -11,8 +11,8 @@ import {
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Resume — Arzoo Rai",
-  description: "Resume of Arzoo Rai — AI/ML Engineer.",
+  title: "Resume · Arzoo Rai",
+  description: "Resume of Arzoo Rai, AI/ML Engineer.",
 };
 
 function driveEmbedUrl(url: string) {
@@ -136,7 +136,7 @@ export default function ResumePage() {
                 {projects.map((p) => (
                   <div key={p.name} className="card-solid p-5">
                     <h3 className="text-sm font-semibold text-[var(--color-ink)]">
-                      {p.name} — <span className="font-normal text-[var(--color-muted)]">{p.tag}</span>
+                      {p.name}: <span className="font-normal text-[var(--color-muted)]">{p.tag}</span>
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-[var(--color-foreground)]">
                       {p.blurb}
@@ -156,7 +156,7 @@ export default function ResumePage() {
               <ul className="card-solid mt-3 list-disc space-y-2 p-5 pl-9 text-sm text-[var(--color-foreground)]">
                 {publications.map((pub) => (
                   <li key={pub.title}>
-                    {pub.title} — <span className="text-[var(--color-muted)]">{pub.venue}, {pub.year}</span>
+                    {pub.title}: <span className="text-[var(--color-muted)]">{pub.venue}, {pub.year}</span>
                   </li>
                 ))}
               </ul>

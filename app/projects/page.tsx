@@ -4,8 +4,8 @@ import ProjectCard from "@/components/ProjectCard";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Projects — Arzoo Rai",
-  description: "All projects built by Arzoo Rai — AI/ML engineering, research and full-stack work.",
+  title: "Projects · Arzoo Rai",
+  description: "All projects built by Arzoo Rai: AI/ML engineering, research and full-stack work.",
 };
 
 export default function ProjectsPage() {
@@ -20,7 +20,7 @@ export default function ProjectsPage() {
             Projects
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[var(--color-muted)] sm:text-base">
-            Research pipelines, autonomous-systems work, and full-stack builds — everything in one place.
+            Research pipelines, autonomous-systems work, and full-stack builds, all in one place.
           </p>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

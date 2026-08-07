@@ -18,7 +18,7 @@ export const profile = {
     "Applied Researcher",
   ],
   tagline:
-    "I build intelligent systems that see, listen and decide — from BEV perception for self-driving cars to fully offline in-cabin voice assistants and self-critiquing trading agents.",
+    "I build intelligent systems that see, listen and decide: from BEV perception for self-driving cars to fully offline in-cabin voice assistants and self-critiquing trading agents.",
   location: "Delhi, India",
   status: "Available for opportunities",
   currently: "AI Technology Intern @ Deloitte",
@@ -52,10 +52,10 @@ export const repo = {
 
 export const education = {
   school: "Bennett University",
-  degree: "B.Tech, Computer Science — AI Specialization",
+  degree: "B.Tech, Computer Science (AI Specialization)",
   window: "Aug 2023 — May 2027",
   cgpa: "8.68 / 10",
-  cert: "AWS Certified Machine Learning Engineer — Associate",
+  cert: "AWS Certified Machine Learning Engineer (Associate)",
 };
 
 // Big animated numbers — the "signal" band
@@ -72,6 +72,8 @@ export type Experience = {
   role: string;
   company: string;
   companyUrl?: string;
+  // domain used to fetch the company's favicon/logo — see logoUrl() below
+  logoDomain?: string;
   window: string;
   location?: string;
   current?: boolean;
@@ -79,15 +81,23 @@ export type Experience = {
   highlights: { title: string; body: string; stack: string[] }[];
 };
 
+// Small company logo, fetched live from Google's public favicon service —
+// no local asset to maintain. Swap logoDomain for the real employer's domain.
+export function logoUrl(domain: string, size: number = 128) {
+  return `https://www.google.com/s2/favicons?domain=${domain}&sz=${size}`;
+}
+
 export const experience: Experience[] = [
   {
     role: "AI Technology Intern",
     company: "Deloitte",
+    companyUrl: "https://www.deloitte.com",
+    logoDomain: "deloitte.com",
     window: "Jun 2026 — Present",
     location: "India",
     current: true,
     summary:
-      "Building a scalable autonomous-driving stack adapted to unstructured, laneless Indian traffic — inside an Agile pod alongside senior engineers.",
+      "Building a scalable autonomous-driving stack adapted to unstructured, laneless Indian traffic, working inside an Agile pod alongside senior engineers.",
     highlights: [
       {
         title: "BEV Perception & Object Detection",
@@ -95,13 +105,13 @@ export const experience: Experience[] = [
         stack: ["PyTorch", "BEVFormer", "YOLOv8", "CARLA"],
       },
       {
-        title: "Dino — Offline In-Vehicle Voice Assistant",
-        body: "Built a fully offline cabin-control assistant: openWakeWord detection → faster-whisper ASR → Gemma intent classification → Piper TTS, running entirely on-device via llama.cpp on an NVIDIA Jetson Orin Nano Super. Zero cloud dependency.",
+        title: "Dino",
+        body: "An offline in-vehicle voice assistant: openWakeWord detection → faster-whisper ASR → Gemma intent classification → Piper TTS, running entirely on-device via llama.cpp on an NVIDIA Jetson Orin Nano Super. Zero cloud dependency.",
         stack: ["openWakeWord", "faster-whisper", "Gemma", "Piper TTS", "llama.cpp", "Jetson Orin"],
       },
       {
-        title: "NOVA — Successor In-Cabin Assistant",
-        body: "Extending the stack as NOVA, a next-gen in-cabin assistant handling in-car support queries.",
+        title: "NOVA",
+        body: "The successor in-cabin assistant, extending the stack to handle in-car support queries.",
         stack: ["LLMs", "On-device"],
       },
     ],
@@ -109,14 +119,16 @@ export const experience: Experience[] = [
   {
     role: "AI Engineering Intern",
     company: "Univest",
+    companyUrl: "https://univest.in",
+    logoDomain: "univest.in",
     window: "Jun 2025 — Aug 2025",
     location: "Gurgaon",
     summary:
-      "Shipped UniBot, a production RAG assistant for a high-velocity fintech application — from retrieval pipeline to production scale.",
+      "Shipped UniBot, a production RAG assistant for a high-velocity fintech application, from retrieval pipeline to production scale.",
     highlights: [
       {
-        title: "UniBot — Production RAG Assistant",
-        body: "Built the LangChain + Hugging Face retrieval pipeline, the PostgreSQL data layer, and the Node.js interface — improving response reliability and scaling the system to production.",
+        title: "UniBot",
+        body: "A production RAG assistant. Built the LangChain + Hugging Face retrieval pipeline, the PostgreSQL data layer, and the Node.js interface, improving response reliability and scaling the system to production.",
         stack: ["LangChain", "Hugging Face", "PostgreSQL", "Node.js", "FAISS", "RAG"],
       },
     ],
@@ -132,6 +144,9 @@ export type Project = {
   links: { label: string; href: string }[];
   featured?: boolean;
   award?: string;
+  // PLACEHOLDER: drop a screenshot at public/projects/<file>.png and point this at it,
+  // e.g. "/projects/scaata.png" — cards fall back to a generated cover when unset.
+  image?: string;
 };
 
 export const projects: Project[] = [
@@ -152,13 +167,14 @@ export const projects: Project[] = [
       { label: "Paper", href: "https://www.overleaf.com/read/pdpqzkdmvfzr#bf66fe" },
     ],
     featured: true,
-    award: "Accepted — IEEE FMLDS 2026, Japan",
+    award: "Accepted · IEEE FMLDS 2026, Japan",
+    image: "/projects/scaata.png",
   },
   {
     name: "PATHS",
     tag: "Predictive AI Traffic Handling System",
     blurb:
-      "A real-time CCTV pipeline for vehicle detection, traffic forecasting and violation analytics — built for chaotic urban roads.",
+      "A real-time CCTV pipeline for vehicle detection, traffic forecasting and violation analytics, built for chaotic urban roads.",
     stack: ["YOLOv8", "TensorFlow", "OpenCV", "Pandas", "Scikit-learn"],
     metrics: [{ k: "#26", v: "of 500+ teams · SIH" }],
     links: [
@@ -171,7 +187,7 @@ export const projects: Project[] = [
     name: "EcoPlay",
     tag: "Gamified Environmental Learning Platform",
     blurb:
-      "Project Admin for a GirlScript Summer of Code 2026 selected platform — mini-games, an Eco Village system, and SQL-backed dashboards.",
+      "Project Admin for a GirlScript Summer of Code 2026 selected platform, featuring mini-games, an Eco Village system, and SQL-backed dashboards.",
     stack: ["Python", "React", "Node.js", "SQL", "Tailwind"],
     metrics: [
       { k: "29", v: "contributors" },
@@ -180,6 +196,7 @@ export const projects: Project[] = [
     ],
     links: [{ label: "GitHub", href: "https://github.com/arzoo0511/ecoplay.git" }],
     featured: true,
+    image: "/projects/ecoplay.png",
   },
   {
     name: "Volatility-Adaptive Candlesticks",
@@ -188,7 +205,41 @@ export const projects: Project[] = [
       "Heikin-Ashi preprocessing adapts to volatility regimes, then a Random Forest classifier evaluates candlestick-pattern predictiveness.",
     stack: ["Python", "Heikin-Ashi", "Random Forest", "Scikit-learn"],
     links: [{ label: "Paper", href: socials.github }],
-    award: "Under review — ICCET 2026",
+    award: "Published · ICCET 2026",
+  },
+  {
+    name: "Nomly",
+    tag: "Full-Stack Airbnb Clone",
+    blurb:
+      "A production-style booking platform built solo for a full-stack take-home assignment: real JWT auth with bcrypt-hashed passwords, a booking-overlap algorithm that guarantees zero double-bookings, and a full host CRUD dashboard alongside the guest-facing browse, search and book flow.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "FastAPI", "SQLAlchemy", "SQLite", "JWT"],
+    links: [
+      { label: "GitHub", href: "https://github.com/arzoo0511/nomly" },
+      { label: "Live", href: "https://nomly-kohl.vercel.app" },
+    ],
+    featured: true,
+    image: "/projects/nomly.png",
+  },
+  {
+    name: "Redactly",
+    tag: "PII Redaction Tool",
+    blurb:
+      "A CLI and web tool that finds personally identifiable information in PDFs and text, then writes a redacted document with every PII value swapped for a consistent, realistic fake. Uses a hybrid regex + spaCy NER pipeline, evaluated end-to-end against a real SEBI IPO prospectus rather than synthetic data.",
+    stack: ["Python", "spaCy", "NER", "Regex", "PDF Parsing"],
+    links: [
+      { label: "GitHub", href: "https://github.com/arzoo0511/redactly" },
+      { label: "Live", href: "https://redactly-delta.vercel.app" },
+    ],
+    featured: true,
+    image: "/projects/redactly.png",
+  },
+  {
+    name: "Fake News Detection",
+    tag: "NLP Misinformation Classifier",
+    blurb:
+      "An NLP pipeline that classifies news articles as real or fake, comparing Logistic Regression, SVM, Naive Bayes and Random Forest across accuracy, precision and recall to pick the strongest model.",
+    stack: ["Python", "NLP", "Scikit-learn", "Logistic Regression", "SVM", "Random Forest"],
+    links: [{ label: "GitHub", href: "https://github.com/arzoo0511/fake-news-detection" }],
   },
 ];
 
@@ -211,17 +262,12 @@ export const publications: Publication[] = [
   {
     title: "Volatility-Adaptive Candlestick Pattern Recognition",
     venue: "ICCET 2026",
-    status: "review",
+    status: "published",
     year: "2026",
     href: socials.github,
   },
-  {
-    title: "PATHS: Predictive AI Traffic Handling System",
-    venue: "International Conference on AI & Infrastructure",
-    status: "published",
-    year: "2025",
-    href: "https://www.overleaf.com/read/fvzcjrhxqbqc#eb9094",
-  },
+  // PATHS paper isn't submitted anywhere yet — add it back here once it's
+  // actually under review/published at a venue.
 ];
 
 export type BlogPost = {
@@ -259,7 +305,7 @@ export const blog: BlogPost[] = [
     category: "Analysis",
     href: "https://medium.com/@arzoorai26",
     excerpt:
-      "Why financial forecasting is so hard — stochastic processes, chaos theory, probability distributions and market randomness.",
+      "Why financial forecasting is so hard: stochastic processes, chaos theory, probability distributions and market randomness.",
   },
 ];
 
@@ -271,7 +317,7 @@ export const leadership = [
     body: "Contributed to 7+ open-source projects and led an n8n automation workshop for 150+ participants.",
   },
   {
-    role: "Mentor",
+    role: "Mentor & Contributor",
     org: "GirlScript Summer of Code",
     window: "Aug — Dec 2025",
     body: "Reviewed and merged 30+ PRs and mentored 15+ contributors on a multi-modal AI project. Ranked top 50 of 300+ mentors.",
