@@ -308,10 +308,10 @@
   },
   {
     "id": "arzoo",
-    "text": "Arzoo builds things that see, listen and decide. Self-driving perception, trading agents, and me.",
+    "text": "Arzoo builds things that see, listen and decide. Traffic-jam assist, trading agents, and me.",
     "mood": "happy",
     "rule": "(who is|who's|about|tell me about) arzoo|what does arzoo",
-    "speak": "Ar-zoo builds things that see, listen, and decide. Self-driving perception, trading agents, and me."
+    "speak": "Ar-zoo builds things that see, listen, and decide. Traffic jam assist, trading agents, and me."
   },
   {
     "id": "open",

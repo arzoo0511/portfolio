@@ -18,12 +18,12 @@ export const profile = {
     "Applied Researcher",
   ],
   tagline:
-    "I build intelligent systems that see, listen and decide: from BEV perception for self-driving cars to fully offline in-cabin voice assistants and self-critiquing trading agents.",
+    "I build intelligent systems that see, listen and decide: from traffic-jam assist for lane-free Indian roads to offline voice assistants and trading agents.",
   location: "Delhi, India",
   status: "Available for opportunities",
   currently: "AI Technology Intern @ Deloitte",
   avatar: "/avatar.jpg" as string | null,
-  email: "arzoorai26@gmail.com",
+  email: "arzoorai0207@gmail.com",
   phone: "+91 70109 24877",
 };
 
@@ -33,7 +33,7 @@ export const socials = {
   codolio: "https://codolio.com/profile/arzoo0511",
   leetcode: "https://leetcode.com/u/e23cseu2419/",
   medium: "https://medium.com/@arzoorai26",
-  email: "mailto:arzoorai26@gmail.com",
+  email: "mailto:arzoorai0207@gmail.com",
 };
 
 // GitHub username used for the live contribution graph
@@ -94,27 +94,27 @@ export const experience: Experience[] = [
     location: "India",
     current: true,
     summary:
-      "Building a scalable autonomous-driving stack adapted to unstructured, laneless Indian traffic, working inside an Agile pod alongside senior engineers.",
+      "Building voice assistants that run on the device, and a traffic-jam assist for lane-free Indian roads, in simulation.",
     highlights: [
       {
-        title: "BEV Perception & Object Detection",
-        body: "Developing bird's-eye-view perception and detection modules for a self-driving stack tuned to chaotic, laneless Indian roads. Validated end-to-end in CARLA simulation.",
-        stack: ["PyTorch", "BEVFormer", "YOLOv8", "CARLA"],
-      },
-      {
         title: "Dino",
-        body: "An offline in-vehicle voice assistant: openWakeWord detection → faster-whisper ASR → a local language model for intent → Piper TTS, running entirely on-device via llama.cpp on an NVIDIA Jetson Orin Nano Super. Zero cloud dependency.",
-        stack: ["openWakeWord", "faster-whisper", "Piper TTS", "llama.cpp", "Jetson Orin"],
+        body: "Lead developer of an offline voice assistant for cars. I built most of its voice pipeline with no cloud APIs. Common commands skip the LLM and are understood in under 5 ms once transcribed.",
+        stack: ["openWakeWord", "faster-whisper", "Piper TTS", "llama.cpp"],
       },
       {
         title: "NOVA",
-        body: "The successor in-cabin assistant, extending the stack to handle in-car support queries.",
-        stack: ["LLMs", "On-device"],
+        body: "Project lead of an on-device voice assistant for Android. I trained its wake-word classifier and ran a 2,880-run speech benchmark. English commands reached 98% accuracy in quiet.",
+        stack: ["PyTorch", "ONNX Runtime", "Android"],
+      },
+      {
+        title: "SA-TJA",
+        body: "Project lead of a traffic-jam assist for lane-free Indian roads, in simulation. I trained a trajectory-prediction model and built a safety supervisor that blocked all 104 unsafe plans injected in testing.",
+        stack: ["PyTorch", "Trajectory prediction"],
       },
     ],
   },
   {
-    role: "AI Engineering Intern",
+    role: "Technology Intern (fintech)",
     company: "Univest",
     companyUrl: "https://univest.in",
     logoDomain: "univest.in",

@@ -6,12 +6,12 @@ import Navbar from "@/components/Navbar";
 export const metadata: Metadata = {
   title: "Arzoo Rai · AI / ML Engineer",
   description:
-    "Portfolio of Arzoo Rai, an AI/ML engineer building intelligent systems: BEV perception for autonomous driving, on-device voice assistants, and self-critiquing RL trading agents.",
+    "Portfolio of Arzoo Rai, an AI/ML engineer building intelligent systems: offline voice assistants, RAG agents, computer vision and trading agents.",
   metadataBase: new URL("https://arzoorai.dev"),
   openGraph: {
     title: "Arzoo Rai · AI / ML Engineer",
     description:
-      "Intelligent systems that see, listen and decide. Perception · On-device AI · RL · Agents.",
+      "Intelligent systems that see, listen and decide. LLMs and RAG · Speech · Computer vision.",
     type: "website",
   },
 };

@@ -4,7 +4,7 @@
 import { education, experience, publications } from "@/lib/data";
 
 export const hero = {
-  line: "I build systems that see, listen and decide: perception for self-driving cars, a voice assistant that never goes online, trading agents that argue with themselves.",
+  line: "I build systems that see, listen and decide: traffic-jam assist for roads without lanes, a voice assistant that never goes online, trading agents that argue with themselves.",
   now: "AI Technology Intern at Deloitte. Studying computer science at Bennett University, Delhi NCR.",
 };
 
@@ -21,10 +21,10 @@ export const work = {
   title: "Where I’ve worked",
   kanji: "経歴",
   stops: [
-    { board: ["DELOITTE", "AI TECHNOLOGY INTERN", "JUN 2026 – PRESENT", "BEV PERCEPTION"], ...deloitte.highlights[0] },
-    { board: ["DELOITTE", "AI TECHNOLOGY INTERN", "JUN 2026 – PRESENT", "DINO"], ...deloitte.highlights[1] },
-    { board: ["DELOITTE", "AI TECHNOLOGY INTERN", "JUN 2026 – PRESENT", "NOVA"], ...deloitte.highlights[2] },
-    { board: ["UNIVEST", "AI ENGINEERING INTERN", "JUN 2025 – AUG 2025", "UNIBOT"], ...univest.highlights[0] },
+    { board: ["DELOITTE", "AI TECHNOLOGY INTERN", "JUN 2026 – PRESENT", "DINO"], ...deloitte.highlights[0] },
+    { board: ["DELOITTE", "AI TECHNOLOGY INTERN", "JUN 2026 – PRESENT", "NOVA"], ...deloitte.highlights[1] },
+    { board: ["DELOITTE", "AI TECHNOLOGY INTERN", "JUN 2026 – PRESENT", "SA–TJA"], ...deloitte.highlights[2] },
+    { board: ["UNIVEST", "TECHNOLOGY INTERN", "JUN 2025 – AUG 2025", "UNIBOT"], ...univest.highlights[0] },
     {
       board: ["BENNETT UNIVERSITY", "B.TECH COMPUTER SCI.", "AUG 2023 – MAY 2027", "CGPA 8.68 / 10"],
       title: education.degree,
