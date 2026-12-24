@@ -1,0 +1,242 @@
+/* The résumé page: one screen. Inks, type and shared pieces come from home/home.module.css. */
+/* The sun hangs lower than the sheet; without this it would add an empty strip under the footer. */
+.page {
+  overflow-y: clip;
+}
+.press {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 3rem;
+  min-height: calc(100vh - 2.25rem);
+  min-height: calc(100svh - 2.25rem);
+  margin-top: -4.25rem;
+  padding: 5.2rem var(--gutter) 1.6rem;
+}
+.take {
+  display: grid;
+  gap: 1.5rem;
+}
+.get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.8rem;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.4rem;
+  padding: 0 1.5rem;
+  background: var(--hi);
+  color: var(--lo);
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" 112;
+  transition: font-variation-settings 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.button:hover {
+  font-variation-settings: "wdth" 125;
+}
+.stand {
+  position: relative;
+  justify-self: center;
+}
+/* Behind the sheet, so it can never reach the words. */
+.sun {
+  left: -9%;
+  top: 6%;
+  width: 137%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.sheet {
+  display: block;
+  position: relative;
+  width: min(40vw, (100svh - 9.6rem) * 0.7067);
+  aspect-ratio: 595 / 842;
+  background: var(--paper);
+  transform: rotate(-1.5deg);
+}
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 2.2rem 3.4rem -1.6rem color-mix(in srgb, var(--lo) 75%, #000);
+}
+.plate {
+  position: absolute;
+  inset: 0;
+  mask: var(--plate) 0 0 / 100% 100% no-repeat;
+}
+.roller {
+  position: absolute;
+  left: -7%;
+  right: -7%;
+  top: -1.9rem;
+  height: 3.8rem;
+  border-radius: 0.5rem;
+  opacity: 0;
+  background:
+    linear-gradient(transparent 0 12%, color-mix(in srgb, var(--paper) 55%, transparent) 20%, transparent 34% 74%, color-mix(in srgb, var(--lo) 45%, transparent)),
+    repeating-linear-gradient(var(--ink) 0 0.9rem, color-mix(in srgb, var(--ink) 86%, var(--paper)) 0.9rem 1rem) 0 var(--spin, 0),
+    var(--ink);
+  outline: 3px solid var(--hi);
+}
+/* the axle */
+.roller::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -1.7rem;
+  right: -1.7rem;
+  top: calc(50% - 0.3rem);
+  height: 0.6rem;
+  border-radius: 1rem;
+  background: var(--hi);
+}
+.glass {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 17rem;
+  height: 17rem;
+  margin: -8.5rem 0 0 -8.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 5px var(--lo),
+    0 0 0 8px var(--hi);
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.5;
+  transition:
+    visibility 0.15s,
+    opacity 0.15s,
+    scale 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+  pointer-events: none;
+}
+.glass > span {
+  position: absolute;
+  left: calc(8.5rem - var(--x, 0px) * var(--zoom, 1));
+  top: calc(8.5rem - var(--y, 0px) * var(--zoom, 1));
+  width: var(--w, 0);
+  aspect-ratio: 595 / 842;
+}
+@media (hover: hover) {
+  .sheet[data-print="done"]:hover {
+    cursor: none;
+  }
+  .sheet[data-print="done"]:hover .glass {
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
+  }
+}
+/* Blank until the rollers start, unless nothing is going to run them. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .sheet:not([data-print]) > .plate {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+.end {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 2rem;
+  padding: 1.1rem 7rem 1.1rem var(--gutter);
+  background: var(--hi);
+  color: var(--lo);
+  font-weight: 600;
+}
+.end a,
+.end button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+
+/* Phones and upright tablets */
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
+  .press {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 1.6rem;
+    padding: 5rem var(--gutter) 1.4rem;
+  }
+  .take {
+    gap: 0.8rem;
+  }
+  .size {
+    display: none;
+  }
+  .stand {
+    justify-self: start;
+    margin-left: 0.6rem;
+  }
+  .sheet {
+    width: min(100vw - 2 * var(--gutter) - 4.5rem, (100svh - 28rem) * 0.7067);
+  }
+  .sun {
+    left: 24%;
+    top: 14%;
+    width: 112%;
+  }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .lead {
+    display: none;
+  }
+  .sheet {
+    width: min(100vw - 2 * var(--gutter) - 4.5rem, (100svh - 22.5rem) * 0.7067);
+  }
+}
+
+/* Printing the page prints the résumé, in the PDF's own colours. The PDF is still sharper. */
+@media print {
+  @page {
+    margin: 0;
+  }
+  :global(body):has(.page) > *:not(.page),
+  .page > *:not(.press),
+  .take,
+  .sun,
+  .roller,
+  .glass {
+    display: none !important;
+  }
+  .press {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: none !important;
+  }
+  .sheet {
+    width: 100vw;
+    background: none;
+    transform: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .sheet::before {
+    display: none;
+  }
+  .sheet > .plate {
+    clip-path: none !important;
+    transform: none !important;
+    background: #15181c !important;
+  }
+  .sheet > .plate[data-plate="rules"] {
+    background: #b39b4d !important;
+  }
+  .sheet > .plate[data-plate="heads"] {
+    background: #1b3a6b !important;
+  }
+}

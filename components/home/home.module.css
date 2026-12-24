@@ -1,0 +1,329 @@
+/* The home page. Colours are the three inks set by ink.ts; everything is Archivo,
+   whose width axis does the work other pages give to a second typeface. */
+.home {
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --wide: "wdth" 125;
+  position: relative;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  color: var(--lo);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  isolation: isolate;
+  overflow-x: clip;
+}
+.home ::selection {
+  background: var(--lo);
+  color: var(--hi);
+}
+.home a:focus-visible,
+.home button:focus-visible,
+.home input:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+/* Without WebGL each section paints itself. */
+.home:not([data-gl="on"]) .ground {
+  display: none;
+}
+.home:not([data-gl="on"]) [data-ground="hi"] { background: var(--hi); }
+.home:not([data-gl="on"]) [data-ground="mid"] { background: var(--mid); }
+.home:not([data-gl="on"]) [data-ground="lo"] { background: var(--lo); }
+.home:not([data-gl="on"]) [data-ground="paper"] { background: var(--paper); }
+
+.onHi { color: var(--lo); }
+.onMid { color: var(--paper); }
+.onLo { color: var(--hi); }
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.sun {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+/* The join between two sections: nothing but gradient, and the next section's name in kanji. */
+.join {
+  position: relative;
+  height: 72vh;
+  overflow: clip;
+}
+.join span {
+  position: absolute;
+  bottom: 6vh;
+  right: var(--gutter);
+  writing-mode: vertical-rl;
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 900;
+  font-size: min(27vh, 40vw);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  opacity: 0.94;
+}
+.title {
+  font-size: clamp(2.6rem, 7.4vw, 7.5rem);
+  font-weight: 800;
+  font-variation-settings: var(--wide);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 34ch;
+  font-size: clamp(1.15rem, 1.55vw, 1.55rem);
+  line-height: 1.32;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" 112;
+  text-decoration: underline;
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.28em;
+  transition: font-variation-settings 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.link:hover {
+  font-variation-settings: "wdth" 125;
+}
+.solid {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.1rem;
+  padding: 0 1.35rem;
+  background: var(--lo);
+  color: var(--hi);
+  font-weight: 700;
+  font-variation-settings: "wdth" 112;
+  cursor: pointer;
+  transition: font-variation-settings 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.solid:hover {
+  font-variation-settings: "wdth" 125;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ------------------------------------------------------------------ hero */
+/* Starts under the navbar. */
+.hero {
+  height: 230vh;
+  margin-top: -4.25rem;
+}
+.name {
+  position: absolute;
+  left: calc(var(--gutter) - 0.05em);
+  top: 4rem;
+  font-size: min(24.5vw, 45svh);
+  font-weight: 900;
+  font-variation-settings: var(--wide);
+  line-height: 0.8;
+  letter-spacing: 0;
+  padding-top: 0.06em;
+}
+.name span {
+  display: block;
+  width: max-content;
+}
+.name i {
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+.home[data-gl="on"] .name[data-drawn="true"] {
+  color: transparent;
+}
+.heroSun {
+  left: 57%;
+  top: 40%;
+  width: min(62vh, 46vw);
+  height: min(62vh, 46vw);
+  transform: translate(-50%, -50%);
+}
+.heroText {
+  position: absolute;
+  left: 58%;
+  right: var(--gutter);
+  bottom: calc(4vh + 2.3rem);
+  display: grid;
+  grid-template-columns: minmax(9rem, 13.5rem) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: end;
+}
+.heroText p {
+  font-size: clamp(1rem, 1.12vw, 1.2rem);
+  line-height: 1.38;
+  font-weight: 500;
+}
+.heroText p + p {
+  margin-top: 0.7rem;
+}
+.heroText .links {
+  margin-top: 0.8rem;
+}
+/* The photograph printed in the page's three inks; the filter is in Hero.tsx. */
+.portrait {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+/* ---------------------------------------------------------------- skills */
+.skills {
+  position: relative;
+  min-height: 100vh;
+  padding: 6rem 0 5rem;
+}
+.skillsHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.2rem 3rem;
+  padding: 0 var(--gutter);
+  margin-bottom: 2rem;
+}
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.groups button {
+  min-height: 2.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 0.16em;
+  text-underline-offset: 0.3em;
+  transition:
+    text-decoration-color 0.2s,
+    font-variation-settings 0.35s;
+}
+.groups button:hover,
+.groups button[aria-pressed="true"] {
+  text-decoration-color: currentColor;
+  font-variation-settings: "wdth" 120;
+}
+.wall {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--gutter);
+  touch-action: pan-y;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0 0.22em;
+  font-size: var(--size, 9vw);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+/* Once measured, every word is placed by hand, so moving one does not lay out the rest. */
+.wall[data-ready="true"] .row {
+  display: block;
+  position: relative;
+  height: 0.98em;
+}
+.wall[data-ready="true"] .word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+.wall[data-ready="false"] {
+  display: block;
+}
+.wall[data-ready="false"] .row {
+  display: inline;
+  white-space: normal;
+}
+.word {
+  position: relative;
+  display: inline-block;
+  cursor: default;
+}
+.wall[data-ready="false"] .word {
+  margin-right: 0.22em;
+}
+.sunSkills {
+  right: 6%;
+  top: 34%;
+  width: min(52vh, 60vw);
+  height: min(52vh, 60vw);
+}
+
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
+  .hero {
+    height: 200vh;
+  }
+  .name {
+    top: 4.6rem;
+    font-size: min(27.4vw, 24svh);
+  }
+  .heroSun {
+    left: 66%;
+    top: 34%;
+    width: 74vw;
+    height: 74vw;
+  }
+  .heroText {
+    left: var(--gutter);
+    bottom: calc(2.5vh + 2.3rem);
+    grid-template-columns: minmax(7rem, 34vw) minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+  .heroText p {
+    font-size: clamp(0.95rem, 2.3vw, 1.35rem);
+    line-height: 1.32;
+  }
+  .heroNow {
+    display: none;
+  }
+  .skills {
+    padding: 5rem 0 3rem;
+  }
+}
+@media (max-height: 640px) {
+  .heroNow {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: 100vh;
+  }
+  .join {
+    height: 46vh;
+  }
+}

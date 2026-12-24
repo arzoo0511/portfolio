@@ -1,0 +1,342 @@
+.papers {
+  position: relative;
+}
+.intro {
+  display: grid;
+  gap: 1.4rem;
+  padding: 6rem var(--gutter) 3rem;
+}
+/* The sun waits behind the sheets. */
+.sunHold {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sun {
+  position: sticky;
+  display: block;
+  top: 20vh;
+  margin-left: 58%;
+  width: min(74vh, 70vw);
+  height: min(74vh, 70vw);
+}
+.stage {
+  height: 290vh;
+}
+.pin {
+  padding: 4.25rem 1rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.sheet {
+  --cut: 0%;
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, max(44rem, (100svh - 7rem) * 1.28));
+  background: var(--lo);
+  color: var(--lo);
+  box-shadow: 0 1.5rem 4rem -1.5rem color-mix(in srgb, var(--lo) 65%, transparent);
+  will-change: transform;
+}
+.set,
+.raw {
+  display: grid;
+  grid-template-rows: 14.6cqw 15.6cqw 17cqw 16.6cqw;
+  align-items: start;
+  gap: 0;
+  padding: 4.4cqw 7cqw 3.6rem;
+}
+.set {
+  position: relative;
+  background: var(--paper);
+  clip-path: inset(0 0 calc(100% - var(--cut)) 0);
+  font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+  font-size: max(1.1rem, 2.35cqw);
+  line-height: 1.27;
+}
+.raw {
+  position: absolute;
+  inset: 0;
+  color: color-mix(in srgb, var(--paper) 88%, transparent);
+  clip-path: inset(var(--cut) 0 0 0);
+}
+.block {
+  min-width: 0;
+}
+.source {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  font-size: max(0.78rem, 1.72cqw);
+  line-height: 1.62;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.command {
+  color: var(--hi);
+}
+.comment {
+  opacity: 0.75;
+}
+.set h3 {
+  max-width: 24em;
+  margin: 0 auto;
+  text-align: center;
+  text-wrap: balance;
+  font-size: max(1.5rem, 4.1cqw);
+  line-height: 1.12;
+  font-weight: 500;
+}
+.venue {
+  margin-top: 0.7em;
+  text-align: center;
+  font-style: italic;
+}
+.set h4 {
+  font-weight: 600;
+  font-size: 1.12em;
+  margin-bottom: 0.25em;
+}
+.set section p {
+  text-align: justify;
+  hyphens: auto;
+}
+.rule {
+  position: relative;
+}
+.formula {
+  position: relative;
+  width: fit-content;
+  margin: 1.4cqw 0 0 2.4cqw;
+  padding: 1cqw 0.6cqw;
+  font-size: 1.05em;
+}
+.ring {
+  position: absolute;
+  inset: -0.35em -0.8em;
+  width: calc(100% + 1.6em);
+  height: calc(100% + 0.7em);
+  overflow: visible;
+}
+.ring path {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 2.6;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.sheet[data-noted="true"] .ring path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.8s ease-in-out;
+}
+.set .pencil {
+  position: absolute;
+  right: -2cqw;
+  top: 1.4cqw;
+  display: grid;
+  font-family: "Nanum Pen Script", cursive;
+  font-size: max(1.5rem, 3.4cqw);
+  line-height: 0.86;
+  color: var(--mid);
+  text-align: left;
+  transform: rotate(-4deg);
+}
+.pencil span {
+  clip-path: inset(-20% 100% -30% 0);
+  transition: clip-path 0.01s;
+}
+.sheet[data-noted="true"] .pencil span {
+  clip-path: inset(-20% -5% -30% 0);
+  transition: clip-path 0.4s 0.5s linear;
+}
+.sheet[data-noted="true"] .pencil span:nth-child(2) { transition-delay: 0.9s; }
+.sheet[data-noted="true"] .pencil span:nth-child(3) { transition-delay: 1.3s; }
+.sheet[data-noted="true"] .pencil span:nth-child(4) { transition-delay: 1.7s; }
+.figure {
+  display: block;
+  width: min(100%, 62cqw);
+  overflow: visible;
+}
+.set figcaption {
+  margin-top: 0.6em;
+  font-size: 0.94em;
+}
+.inkLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.inkFill {
+  fill: var(--mid);
+}
+.arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.figBig {
+  font-size: 27px;
+  font-weight: 600;
+  fill: currentColor;
+}
+.figSmall {
+  font-size: 17px;
+  fill: currentColor;
+}
+.onInk {
+  fill: var(--paper);
+}
+.up path,
+.down path {
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.up rect {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.down rect {
+  fill: var(--mid);
+  stroke: var(--mid);
+  stroke-width: 1.2;
+}
+.line {
+  position: absolute;
+  left: -1.4rem;
+  right: -1.4rem;
+  top: var(--cut);
+  height: 4px;
+  margin-top: -2px;
+  background: var(--hot);
+}
+.line::after {
+  content: attr(data-pct);
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  padding: 0.1rem 0.5rem;
+  background: var(--paper);
+  color: var(--lo);
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+/* The seal comes down hard and the paper feels it. */
+.stamp {
+  position: absolute;
+  right: 5cqw;
+  bottom: 1.6cqw;
+  width: max(5.4rem, 13.5cqw);
+  aspect-ratio: 1 / 1.32;
+  display: grid;
+  place-items: center;
+  border-radius: 0.6rem;
+  border: 0.32rem solid var(--hot);
+  color: var(--hot);
+  mask: var(--wear, none) 0 0 / 200px;
+  opacity: 0;
+  transform: scale(2.6) rotate(8deg);
+}
+.stamp span {
+  writing-mode: vertical-rl;
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 900;
+  font-size: max(2.4rem, 6.6cqw);
+  line-height: 1;
+}
+.sheet[data-stamped="true"] .stamp {
+  opacity: 0.94;
+  transform: scale(1) rotate(-7deg);
+  transition:
+    transform 0.2s cubic-bezier(0.7, 0, 1, 0.6),
+    opacity 0.08s;
+}
+.sheet[data-stamped="true"] .set {
+  animation: thud 0.42s 0.18s;
+}
+@keyframes thud {
+  0% { translate: 0 0; }
+  20% { translate: 3px 9px; }
+  55% { translate: -2px -3px; }
+  100% { translate: 0 0; }
+}
+.after {
+  position: absolute;
+  left: 7cqw;
+  bottom: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  opacity: 0;
+  pointer-events: none;
+}
+.sheet[data-stamped="true"] .after {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.3s 0.3s;
+}
+
+@media (max-width: 767px) {
+  .intro {
+    padding-top: 4rem;
+  }
+  .set,
+  .raw {
+    grid-template-rows: 8.4rem 14.2rem 14.4rem 9.4rem;
+    padding: 1.6rem 1.3rem 8.4rem;
+  }
+  .set .pencil {
+    line-height: 0.9;
+  }
+  .ring {
+    inset: -0.35em -0.3em;
+    width: calc(100% + 0.6em);
+  }
+  .formula {
+    margin: 0.7rem auto 0;
+    font-size: min(0.8em, 3.9cqw);
+  }
+  .set .pencil {
+    position: static;
+    margin-top: 1rem;
+    text-align: center;
+    justify-items: center;
+  }
+  .figure {
+    width: 100%;
+  }
+  .line {
+    left: -0.6rem;
+    right: -0.6rem;
+  }
+  .stamp {
+    right: 1.4rem;
+    bottom: 1.2rem;
+  }
+  .after {
+    left: 1.3rem;
+    bottom: 1.6rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    height: auto;
+    margin-bottom: 4rem;
+  }
+  .pin {
+    position: relative;
+    height: auto;
+    padding-top: 1rem;
+    overflow: visible;
+  }
+  .sheet .stamp,
+  .sheet .set {
+    animation: none !important;
+    transition: none !important;
+  }
+}

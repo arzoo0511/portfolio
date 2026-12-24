@@ -25,9 +25,6 @@ export const profile = {
   avatar: "/avatar.jpg" as string | null,
   email: "arzoorai26@gmail.com",
   phone: "+91 70109 24877",
-  // PLACEHOLDER: swap for your hosted resume if you like; this is your current Drive link
-  resumeUrl:
-    "https://drive.google.com/file/d/1Eha-ilrtOC7ZUtgOe7txIuATQn42wwrl/view?usp=sharing",
 };
 
 export const socials = {
@@ -106,8 +103,8 @@ export const experience: Experience[] = [
       },
       {
         title: "Dino",
-        body: "An offline in-vehicle voice assistant: openWakeWord detection → faster-whisper ASR → Gemma intent classification → Piper TTS, running entirely on-device via llama.cpp on an NVIDIA Jetson Orin Nano Super. Zero cloud dependency.",
-        stack: ["openWakeWord", "faster-whisper", "Gemma", "Piper TTS", "llama.cpp", "Jetson Orin"],
+        body: "An offline in-vehicle voice assistant: openWakeWord detection → faster-whisper ASR → a local language model for intent → Piper TTS, running entirely on-device via llama.cpp on an NVIDIA Jetson Orin Nano Super. Zero cloud dependency.",
+        stack: ["openWakeWord", "faster-whisper", "Piper TTS", "llama.cpp", "Jetson Orin"],
       },
       {
         title: "NOVA",
@@ -151,6 +148,21 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "Dino",
+    tag: "Offline In-Car Voice Assistant & Robot",
+    blurb:
+      "A voice assistant that runs entirely on the device, plus the 12 cm robot designed to carry it. A three-tier intent cascade answers most turns without waking the language model.",
+    stack: ["openWakeWord", "faster-whisper", "Llama 3.2", "llama.cpp", "Piper TTS"],
+    metrics: [
+      { k: "5–126 ms", v: "per turn, fast path" },
+      { k: "10.2 s", v: "average when every turn hits the LLM" },
+      { k: "0", v: "cloud calls" },
+    ],
+    links: [{ label: "Take it apart", href: "/projects" }],
+    featured: true,
+    image: "/projects/dino.png",
+  },
+  {
     name: "SCAATA",
     tag: "Self-Critiquing Autonomous Algorithmic Trading Agent",
     blurb:
@@ -162,8 +174,7 @@ export const projects: Project[] = [
       { k: "6", v: "equities" },
     ],
     links: [
-      // PLACEHOLDER: point these at your real repo + paper when public
-      { label: "GitHub", href: socials.github },
+      { label: "GitHub", href: "https://github.com/arzoo0511/SCAATA" },
       { label: "Paper", href: "https://www.overleaf.com/read/pdpqzkdmvfzr#bf66fe" },
     ],
     featured: true,
@@ -190,8 +201,8 @@ export const projects: Project[] = [
       "Project Admin for a GirlScript Summer of Code 2026 selected platform, featuring mini-games, an Eco Village system, and SQL-backed dashboards.",
     stack: ["Python", "React", "Node.js", "SQL", "Tailwind"],
     metrics: [
-      { k: "29", v: "contributors" },
-      { k: "56", v: "forks" },
+      { k: "45", v: "contributors" },
+      { k: "52", v: "forks" },
       { k: "7", v: "mentors" },
     ],
     links: [{ label: "GitHub", href: "https://github.com/arzoo0511/ecoplay.git" }],

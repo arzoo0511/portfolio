@@ -1,0 +1,158 @@
+.work {
+  height: 520vh;
+}
+.pin {
+  display: flex;
+  flex-direction: column;
+  padding: 5.6rem var(--gutter) 2rem;
+}
+.head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.6rem;
+}
+.title {
+  font-size: clamp(2.3rem, 5.2vw, 5.6rem);
+}
+.clock {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.face {
+  position: relative;
+  order: 2;
+  width: clamp(5.2rem, 17vh, 11rem);
+  aspect-ratio: 1;
+}
+.face svg {
+  position: absolute;
+  inset: 0;
+  fill: var(--lo);
+}
+.sun {
+  inset: 0;
+}
+.board {
+  flex: none;
+}
+.board canvas {
+  display: block;
+  width: 100%;
+}
+.stops {
+  position: relative;
+  flex: 1;
+  margin-top: 1.6rem;
+}
+.stops li {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 9fr) minmax(0, 5fr);
+  gap: 0.6rem 2.5rem;
+  align-content: start;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+}
+.stops li[data-on="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s 0.3s,
+    transform 0.6s 0.3s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.stops h3 {
+  font-size: clamp(1.15rem, 1.6vw, 2rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 112;
+  line-height: 1.15;
+}
+.stops p {
+  font-size: clamp(1.02rem, 1.25vw, 1.6rem);
+  line-height: 1.42;
+}
+.stops .stack {
+  font-size: clamp(1rem, 1.05vw, 1.35rem);
+}
+
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
+  .pin {
+    justify-content: safe center;
+  }
+  .stops {
+    flex: 0 0 19rem;
+  }
+  .head {
+    align-items: start;
+  }
+  .clock {
+    flex-direction: column;
+    align-items: end;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+  }
+  .face {
+    order: 0;
+  }
+  .stops li {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+}
+/* Short phones */
+@media (max-width: 767px) and (max-height: 700px) {
+  .pin {
+    padding-top: 4.9rem;
+  }
+  .head {
+    margin-bottom: 0.9rem;
+  }
+  .title {
+    font-size: 1.9rem;
+  }
+  .face {
+    width: 4.4rem;
+  }
+  .stops {
+    margin-top: 1rem;
+  }
+  .stops li {
+    gap: 0.4rem;
+  }
+  .stops p,
+  .stops .stack {
+    font-size: 0.94rem;
+    line-height: 1.36;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work {
+    height: auto;
+  }
+  .pin {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+  }
+  .board {
+    display: none;
+  }
+  .stops li {
+    position: relative;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    margin-bottom: 2.2rem;
+  }
+  .stops li .hidden {
+    position: static;
+  }
+}

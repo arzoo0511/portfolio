@@ -1,25 +1,11 @@
-import Hero from "@/components/Hero";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Publications from "@/components/Publications";
-import Leadership from "@/components/Leadership";
-import Blog from "@/components/Blog";
-import Connect from "@/components/Connect";
-import Footer from "@/components/Footer";
+import Home from "@/components/home/Home";
+import PrintHead from "@/components/home/PrintHead";
 
-export default function Home() {
+export default function Page() {
   return (
-    <main>
-      <Hero />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Publications />
-      <Leadership />
-      <Blog />
-      <Connect />
-      <Footer />
-    </main>
+    <>
+      <PrintHead pencil />
+      <Home />
+    </>
   );
 }

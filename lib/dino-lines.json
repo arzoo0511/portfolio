@@ -1,0 +1,326 @@
+[
+  {
+    "id": "lock",
+    "text": "Doors locked.",
+    "mood": "happy",
+    "rule": "\\block\\b.*(door|car|up)|\\b(door|car)s?\\b.*\\block",
+    "like": [
+      "lock up",
+      "secure the car"
+    ]
+  },
+  {
+    "id": "unlock",
+    "text": "Doors unlocked. I hope it’s you.",
+    "mood": "happy",
+    "rule": "\\bunlock\\b|open the doors?"
+  },
+  {
+    "id": "warm",
+    "text": "Turning the heat up.",
+    "mood": "happy",
+    "rule": "\\b(heat|heater|heating)\\b|\\bwarm(er)?\\b",
+    "like": [
+      "it's freezing in here",
+      "i am cold",
+      "so chilly",
+      "my hands are freezing",
+      "brr"
+    ]
+  },
+  {
+    "id": "cool",
+    "text": "Cooling it down.",
+    "mood": "happy",
+    "rule": "\\bac\\b|air con|\\bcool(er)?\\b",
+    "like": [
+      "it's boiling in here",
+      "i am sweating",
+      "too hot",
+      "so stuffy",
+      "melting"
+    ]
+  },
+  {
+    "id": "window",
+    "text": "Windows down. Mind your hair.",
+    "mood": "happy",
+    "rule": "\\bwindows?\\b",
+    "like": [
+      "let some air in"
+    ]
+  },
+  {
+    "id": "lights",
+    "text": "The headlights are on.",
+    "mood": "happy",
+    "rule": "\\b(head ?)?lights?\\b",
+    "like": [
+      "it's getting dark",
+      "i can't see the road"
+    ]
+  },
+  {
+    "id": "sing",
+    "text": "You don’t want to hear me sing.",
+    "mood": "happy",
+    "rule": "\\b(sing|song)\\b"
+  },
+  {
+    "id": "sleepy",
+    "text": "Then pull over. I’ll wait.",
+    "mood": "calm",
+    "rule": "\\b(sleepy|tired|drowsy|yawn\\w*)\\b",
+    "like": [
+      "i can't keep my eyes open",
+      "i need a break"
+    ]
+  },
+  {
+    "id": "chai",
+    "text": "Chai. Always chai.",
+    "mood": "think",
+    "rule": "\\b(chai|tea|jaipur)\\b",
+    "like": [
+      "should we stop for a drink",
+      "stop now or keep driving"
+    ]
+  },
+  {
+    "id": "hello",
+    "text": "Hi. I’m Dino. Ask me about Arzoo, or tell me to lock something.",
+    "mood": "happy",
+    "rule": "^dino[!?. ]*$|^(hey|hi|hello|yo|namaste|good (morning|evening|afternoon))\\b( (there|dino|you))*[!. ]*$",
+    "like": [
+      "what's up",
+      "how are you"
+    ],
+    "speak": "Hi. I'm Dino. Ask me about Ar-zoo, or tell me to lock something."
+  },
+  {
+    "id": "who",
+    "text": "I’m Dino, a voice assistant for the car. The real me runs in the dashboard and never calls the cloud.",
+    "mood": "happy",
+    "rule": "who are you|what are you|your name|what (do|can) you do|introduce yourself"
+  },
+  {
+    "id": "maker",
+    "text": "That was Arzoo, as an AI intern at Deloitte.",
+    "mood": "happy",
+    "rule": "who (made|built|created|designed|invented) (you|dino|this)|your (maker|creator)",
+    "speak": "That was Ar-zoo, as an A.I. intern, at Deloyt."
+  },
+  {
+    "id": "how",
+    "text": "Plain commands match a rule. Odd ones get compared by meaning. Only open questions wake my language model.",
+    "mood": "happy",
+    "rule": "how (do|does) (you|dino|it|this) work|how (are|were) you (made|built)|what model"
+  },
+  {
+    "id": "fast",
+    "text": "A tenth of a second when I don’t have to think. About ten seconds when I do.",
+    "mood": "happy",
+    "rule": "how (fast|quick)|latency|\\bspeed\\b"
+  },
+  {
+    "id": "size",
+    "text": "Twelve centimetres. Most of it is head.",
+    "mood": "happy",
+    "rule": "how (tall|big|small)|\\bheight\\b|\\bsize\\b"
+  },
+  {
+    "id": "privacy",
+    "text": "With my lid down, my camera can’t see you.",
+    "mood": "happy",
+    "rule": "\\b(privacy|private|camera|spy|spying|watching|recording)\\b",
+    "like": [
+      "are you listening to me"
+    ]
+  },
+  {
+    "id": "joke",
+    "text": "I tried the cloud once. Couldn’t find parking.",
+    "mood": "happy",
+    "rule": "\\bjokes?\\b|\\bfunny\\b|make me laugh"
+  },
+  {
+    "id": "pet",
+    "text": "That’s the spot.",
+    "mood": "happy"
+  },
+  {
+    "id": "apart",
+    "text": "Okay. Coming apart. Don’t lose any screws.",
+    "mood": "happy",
+    "rule": "\\b(apart|explode|dismantle|disassemble|inside)\\b|\\bbreak (up|down|it|yourself)\\b",
+    "go": "apart"
+  },
+  {
+    "id": "thanks",
+    "text": "Any time.",
+    "mood": "happy",
+    "rule": "\\bthank(s| you)?\\b|\\bcheers\\b"
+  },
+  {
+    "id": "bye",
+    "text": "Drive safe.",
+    "mood": "happy",
+    "rule": "\\b(bye|goodbye|see you|good night)\\b"
+  },
+  {
+    "id": "hire",
+    "text": "Good choice. Here’s how to reach Arzoo.",
+    "mood": "happy",
+    "rule": "\\b(hire|hiring|recruit\\w*|job|available)\\b",
+    "like": [
+      "we have an opening",
+      "can arzoo work with us"
+    ],
+    "go": "connect",
+    "speak": "Good choice. Here is how to reach Ar-zoo."
+  },
+  {
+    "id": "contact",
+    "text": "Here’s how to reach Arzoo.",
+    "mood": "happy",
+    "rule": "\\b(contact|email|e-mail|reach|linkedin|get in touch)\\b",
+    "go": "connect",
+    "speak": "Here is how to reach Ar-zoo."
+  },
+  {
+    "id": "projects",
+    "text": "Here are the projects.",
+    "mood": "happy",
+    "rule": "\\bprojects\\b|\\bportfolio\\b|\\ball projects?\\b",
+    "like": [
+      "what has arzoo built",
+      "show me the work"
+    ],
+    "go": "projects"
+  },
+  {
+    "id": "papers",
+    "text": "Here are the papers. Bring a pen.",
+    "mood": "happy",
+    "rule": "\\b(papers?|publications?|publish\\w*|research|academic)\\b",
+    "go": "publications"
+  },
+  {
+    "id": "work",
+    "text": "Here’s where Arzoo has worked.",
+    "mood": "happy",
+    "rule": "\\b(experience|worked|career|deloitte|univest|internships?)\\b",
+    "go": "experience",
+    "speak": "Here is where Ar-zoo has worked."
+  },
+  {
+    "id": "skills",
+    "text": "Here’s the toolbox.",
+    "mood": "happy",
+    "rule": "\\b(skills?|tools?|toolbox|stack|languages?)\\b",
+    "go": "skills"
+  },
+  {
+    "id": "lead",
+    "text": "Here is the crowd. Try leading them.",
+    "mood": "happy",
+    "rule": "\\b(lead|leader|leadership|community|mentor\\w*)\\b",
+    "go": "leadership"
+  },
+  {
+    "id": "blog",
+    "text": "Here are the articles.",
+    "mood": "happy",
+    "rule": "\\b(blogs?|writing|articles?|posts?|medium)\\b",
+    "go": "blog"
+  },
+  {
+    "id": "resume",
+    "text": "Here’s the résumé.",
+    "mood": "happy",
+    "speak": "Here's the rez-oo-may.",
+    "rule": "\\b(resume|résumé|cv|c\\.v\\.)\\b",
+    "go": "/resume"
+  },
+  {
+    "id": "top",
+    "text": "Back to the top.",
+    "mood": "happy",
+    "rule": "\\b(top|start over|beginning)\\b",
+    "go": "top"
+  },
+  {
+    "id": "colours",
+    "text": "New colours. Better?",
+    "mood": "happy",
+    "rule": "\\bcolou?rs?\\b|\\btheme\\b|\\bpalette\\b",
+    "go": "ink"
+  },
+  {
+    "id": "music",
+    "text": "A year of GitHub, as music.",
+    "mood": "happy",
+    "speak": "A year of git hub, as music.",
+    "rule": "\\b(music|github|commits?|tune)\\b",
+    "go": "music"
+  },
+  {
+    "id": "hansei",
+    "text": "A trading agent that keeps score of its own mistakes. I wouldn’t need one.",
+    "mood": "happy",
+    "rule": "\\bhans?e?i\\b|\\bhan say\\b|\\btrading\\b|\\bscaata\\b|\\bscatter\\b",
+    "go": "hansei"
+  },
+  {
+    "id": "nomly",
+    "text": "A booking site where two guests can’t get the same night.",
+    "mood": "happy",
+    "rule": "\\bnom(ly|lee|ely)\\b|\\bbooking\\b|\\bairbnb\\b",
+    "go": "nomly"
+  },
+  {
+    "id": "redact",
+    "text": "It blacks out card numbers people say out loud.",
+    "mood": "happy",
+    "rule": "\\bredact\\w*\\b|\\bpii\\b|\\bindic\\b",
+    "go": "redaction"
+  },
+  {
+    "id": "paths",
+    "text": "Traffic cameras that count, predict and flag violations.",
+    "mood": "happy",
+    "rule": "\\bpaths?\\b|\\btraffic\\b",
+    "go": "paths"
+  },
+  {
+    "id": "ecoplay",
+    "text": "A game where cleaning up the planet is the whole point.",
+    "mood": "happy",
+    "rule": "\\beco ?play\\b|\\bplanet\\b|\\becho play\\b",
+    "go": "ecoplay"
+  },
+  {
+    "id": "gravity",
+    "text": "Dropping everything. Look out below.",
+    "mood": "happy",
+    "rule": "\\b(gravity|drop|fall)\\b",
+    "go": "gravity"
+  },
+  {
+    "id": "arzoo",
+    "text": "Arzoo builds things that see, listen and decide. Self-driving perception, trading agents, and me.",
+    "mood": "happy",
+    "rule": "(who is|who's|about|tell me about) arzoo|what does arzoo",
+    "speak": "Ar-zoo builds things that see, listen, and decide. Self-driving perception, trading agents, and me."
+  },
+  {
+    "id": "open",
+    "text": "That one would wake my language model. On this page I only have a few lines. Try asking who made me.",
+    "mood": "think"
+  },
+  {
+    "id": "again",
+    "text": "I didn’t catch that. Say it once more?",
+    "mood": "wide"
+  }
+]

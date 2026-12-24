@@ -1,0 +1,142 @@
+.writing {
+  height: 300vh;
+}
+.pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3.4vh;
+  padding: 5.4rem var(--gutter) 2.4rem;
+}
+.sun {
+  left: -12vh;
+  bottom: -26vh;
+  width: 74vh;
+  height: 74vh;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+}
+.book {
+  position: relative;
+  height: min(58vh, 34rem);
+  perspective: 2400px;
+  perspective-origin: 50% 40%;
+  transform-style: preserve-3d;
+}
+.page {
+  --shade: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16.75%;
+  height: 100%;
+  transform-origin: 0 50%;
+  backface-visibility: visible;
+}
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--lo);
+  opacity: var(--shade);
+  pointer-events: none;
+}
+.art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.art0 { background: var(--mid); }
+.art1 { background: var(--lo); }
+.art2 { background: var(--hot); }
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1rem, 1.6vw, 1.7rem);
+  background: var(--paper);
+  color: var(--lo);
+}
+.text h3 {
+  font-size: clamp(1.15rem, 1.62vw, 1.75rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 104;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.16em;
+  transition: text-decoration-color 0.2s;
+}
+.text:hover h3 {
+  text-decoration-color: currentColor;
+}
+.text p {
+  font-size: clamp(0.98rem, 1.06vw, 1.14rem);
+  line-height: 1.36;
+}
+@media (max-height: 740px) and (min-width: 768px) {
+  .text h3 {
+    font-size: 1.12rem;
+  }
+  .text p:not(.meta) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    overflow: hidden;
+    font-size: 0.96rem;
+  }
+}
+.text .meta {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
+  .writing {
+    height: auto;
+    min-height: 100vh;
+  }
+  .writing > .pin {
+    position: relative;
+    height: auto;
+    padding-top: 4rem;
+    overflow: visible;
+  }
+  .sun {
+    left: auto;
+    right: -34vw;
+    top: 38%;
+    bottom: auto;
+    width: 86vw;
+    height: 86vw;
+  }
+  .book {
+    width: 100%;
+    perspective: 1600px;
+    perspective-origin: 50% 50%;
+  }
+  .page {
+    width: 100%;
+    height: 15.5rem;
+    transform-origin: 50% 0;
+  }
+  .text {
+    gap: 0.7rem;
+    padding: 1.2rem;
+  }
+  .text h3 {
+    font-size: 1.32rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .writing {
+    height: auto;
+  }
+}
