@@ -204,7 +204,7 @@ export default function Gravity() {
   return (
     <>
       <div ref={layer} className={css.gravity} data-on={on} aria-hidden />
-      <button type="button" className={css.gravityButton} onClick={() => (on ? restore() : void drop())}>
+      <button type="button" className={css.gravityButton} data-on={on} onClick={() => (on ? restore() : void drop())}>
         {on ? <Undo2 size={17} aria-hidden /> : <ArrowDownToLine size={17} aria-hidden />}
         {on ? "Put it back" : "Drop the page"}
       </button>

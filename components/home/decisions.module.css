@@ -1,0 +1,218 @@
+.decisions {
+  --belt: clamp(5.5rem, 15vh, 9.5rem);
+  --deep: clamp(1.6rem, 2.9vw, 3rem);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+}
+.sun {
+  right: 7%;
+  bottom: calc(var(--belt) - 9vh);
+  width: min(66vh, 46vw);
+  height: min(66vh, 46vw);
+}
+.words {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  top: 4.25rem;
+  bottom: var(--belt);
+  width: min(34rem, 37vw);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.3rem;
+}
+.title {
+  font-size: clamp(2.8rem, 6.3vw, 7rem);
+}
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+  min-height: 3.6rem;
+}
+.keys button {
+  min-height: 3.6rem;
+  padding: 0 1.8rem;
+  font-size: 1.2rem;
+}
+.keys button[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* ------------------------------------------------------------- the parcel */
+.parcel {
+  position: absolute;
+  right: calc(var(--gutter) + var(--deep) + 2vw);
+  bottom: calc(var(--belt) - 2px);
+  width: min(44vw, 46rem);
+  height: min(58vh, 34rem);
+  transform-origin: 50% 100%;
+}
+.parcel[data-start="true"] {
+  visibility: hidden;
+}
+.front {
+  position: absolute;
+  inset: 0;
+  background: var(--hi);
+  color: var(--lo);
+}
+.lid,
+.end {
+  position: absolute;
+  background: color-mix(in srgb, var(--hi) 82%, var(--hot));
+}
+.lid {
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--deep);
+  transform: skewX(-45deg);
+  transform-origin: 0 100%;
+}
+.end {
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  width: var(--deep);
+  background: color-mix(in srgb, var(--hi) 52%, var(--lo));
+  transform: skewY(-45deg);
+  transform-origin: 0 0;
+}
+.tape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  height: 13%;
+  background: var(--hot);
+}
+.label {
+  position: absolute;
+  inset: 7% 6%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1rem, 1.7vw, 1.8rem);
+  background: var(--paper);
+}
+.from {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--lo);
+  font-weight: 700;
+}
+.ask {
+  font-size: clamp(1.5rem, min(3.3vw, 5.6vh), 3.9rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 108;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.asked {
+  font-size: clamp(1rem, 1.3vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.did {
+  max-width: 34ch;
+  font-size: clamp(1.2rem, min(2.25vw, 3.7vh), 2.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.stamp {
+  position: absolute;
+  right: 9%;
+  bottom: 9%;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.28em 0.6em;
+  border: 0.16em solid;
+  border-radius: 0.3em;
+  color: var(--mid);
+  font-size: clamp(1.2rem, min(2.1vw, 3.5vh), 2.5rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 118;
+  line-height: 1.1;
+  mask: var(--wear, none) 0 0 / 420px;
+  transform: rotate(-5deg);
+}
+.stamp span {
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 900;
+  font-size: 1.5em;
+  line-height: 1;
+}
+/* It is already on the box when the box comes back. */
+.stamp[data-slam="true"] {
+  animation: stamp 0.34s cubic-bezier(0.7, 0, 1, 0.6);
+}
+@keyframes stamp {
+  0% { transform: translateY(-3rem) scale(2) rotate(-16deg); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: rotate(-5deg); }
+}
+.belt {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--belt);
+}
+.plain {
+  position: absolute;
+  z-index: 3;
+  inset: auto var(--gutter) calc(var(--belt) + 1rem) auto;
+  width: 44vw;
+  padding: 1.2rem;
+  background: var(--paper);
+  color: var(--lo);
+}
+
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
+  .decisions {
+    --belt: 4.6rem;
+    --deep: 1rem;
+  }
+  .words {
+    right: var(--gutter);
+    top: 5.2rem;
+    bottom: auto;
+    width: auto;
+    gap: 0.8rem;
+  }
+  .title {
+    font-size: clamp(2.4rem, 11vw, 6rem);
+  }
+  .parcel {
+    left: var(--gutter);
+    right: calc(var(--gutter) + var(--deep));
+    width: auto;
+    height: min(46svh, 40rem);
+  }
+  .plain {
+    width: auto;
+    left: var(--gutter);
+  }
+  .keys button {
+    padding: 0 1.4rem;
+    font-size: 1.1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none !important;
+  }
+}

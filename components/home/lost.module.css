@@ -1,0 +1,46 @@
+.lost {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  min-height: 100svh;
+  margin-top: -4.25rem;
+  padding: 6rem var(--gutter) 3rem;
+}
+.lost h1 {
+  max-width: 12em;
+  font-size: clamp(2.2rem, 5vw, 5rem);
+}
+.lost nav {
+  align-items: center;
+}
+.lost nav a:first-child {
+  background: var(--hi);
+  color: var(--lo);
+}
+.board {
+  position: relative;
+  max-width: 78rem;
+}
+.board canvas {
+  display: block;
+  width: 100%;
+}
+.sun {
+  right: 8%;
+  top: 6%;
+  width: min(52vh, 60vw);
+  height: min(52vh, 60vw);
+}
+.kanji {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 2rem;
+  writing-mode: vertical-rl;
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 900;
+  font-size: min(20vh, 22vw);
+  line-height: 0.95;
+  opacity: 0.16;
+}

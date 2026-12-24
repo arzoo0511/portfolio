@@ -165,7 +165,7 @@ export function useStage(
  */
 export function useScene<T extends { resize: (w: number, h: number, dpr: number) => void; warm: () => Promise<unknown>; dispose: () => void }>(
   canvasRef: RefObject<HTMLCanvasElement | null>,
-  load: () => Promise<(canvas: HTMLCanvasElement) => T>,
+  load: () => Promise<(canvas: HTMLCanvasElement) => T | Promise<T>>,
 ) {
   const scene = useRef<T | null>(null);
   const loader = useRef(load);
@@ -199,7 +199,8 @@ export function useScene<T extends { resize: (w: number, h: number, dpr: number)
           canvas = template.cloneNode() as HTMLCanvasElement;
           template.style.display = "none";
           slot.insertBefore(canvas, template);
-          live = create(canvas);
+          live = await create(canvas); // big scenes build themselves over several frames
+          if (dead) return live.dispose();
           size();
           ro.observe(slot);
           // Shaders compile in the background, so the first frame does not stall the scroll.

@@ -10,7 +10,7 @@ import { useDino } from "@/components/dino/useDino";
 import { mouth } from "@/components/dino/voice";
 import c from "./dock.module.css";
 
-const ASKS = ["Show me the projects", "Where has Arzoo worked?", "Take me to the papers", "Play the music", "Tell me a joke"];
+const ASKS = ["What’s the best project?", "Where has Arzoo worked?", "Show me the papers", "How do I reach Arzoo?", "Tell me a joke"];
 
 export default function Dock({ always = false }: { /** For a page with no scrolling to do. */ always?: boolean }) {
   const d = useDino();
@@ -51,9 +51,9 @@ export default function Dock({ always = false }: { /** For a page with no scroll
       if (wait > 0) return;
       wait = 0.2;
       const big = document.getElementById("dino");
-      const after = big?.nextElementSibling;
       const H = window.innerHeight;
-      const seen = !!big && !!after && big.getBoundingClientRect().top < H * 0.75 && after.getBoundingClientRect().bottom > H * 0.35;
+      const r = big?.getBoundingClientRect();
+      const seen = !!r && r.top < H * 0.75 && r.bottom > H * 0.35;
       setAway((!always && window.scrollY < H * 0.6) || seen);
     });
   }, [always]);

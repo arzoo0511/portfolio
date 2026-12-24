@@ -56,17 +56,18 @@
 /* The join between two sections: nothing but gradient, and the next section's name in kanji. */
 .join {
   position: relative;
-  height: 72vh;
+  height: 54vh;
   overflow: clip;
 }
 .join span {
   position: absolute;
-  bottom: 6vh;
+  bottom: 5vh;
   right: var(--gutter);
   writing-mode: vertical-rl;
+  white-space: nowrap;
   font-family: "Zen Kaku Gothic New", sans-serif;
   font-weight: 900;
-  font-size: min(27vh, 40vw);
+  font-size: min(21vh, 36vw);
   line-height: 0.95;
   letter-spacing: -0.04em;
   opacity: 0.94;
@@ -131,6 +132,7 @@
 /* ------------------------------------------------------------------ hero */
 /* Starts under the navbar. */
 .hero {
+  --name: min(24.5vw, 45svh);
   height: 230vh;
   margin-top: -4.25rem;
 }
@@ -138,7 +140,7 @@
   position: absolute;
   left: calc(var(--gutter) - 0.05em);
   top: 4rem;
-  font-size: min(24.5vw, 45svh);
+  font-size: var(--name);
   font-weight: 900;
   font-variation-settings: var(--wide);
   line-height: 0.8;
@@ -164,26 +166,45 @@
   height: min(62vh, 46vw);
   transform: translate(-50%, -50%);
 }
+.heroCount {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 .heroText {
   position: absolute;
-  left: 58%;
+  left: 57%;
   right: var(--gutter);
-  bottom: calc(4vh + 2.3rem);
+  bottom: calc(3vh + 1.6rem);
   display: grid;
-  grid-template-columns: minmax(9rem, 13.5rem) minmax(0, 1fr);
-  gap: 1.75rem;
+  grid-template-columns: clamp(9rem, 13vw, 14rem) minmax(0, 1fr);
+  gap: 1.3rem 1.6rem;
   align-items: end;
 }
-.heroText p {
+.heroText .role {
+  grid-column: 1 / -1;
+  font-size: clamp(1.9rem, 3.4vw, 3.9rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 112;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.heroLine {
+  max-width: 38ch;
   font-size: clamp(1rem, 1.12vw, 1.2rem);
-  line-height: 1.38;
+  line-height: 1.36;
   font-weight: 500;
 }
-.heroText p + p {
-  margin-top: 0.7rem;
+.proof {
+  margin-top: 0.75rem;
+  font-size: clamp(0.94rem, 1vw, 1.08rem);
+  font-weight: 700;
+  line-height: 1.4;
 }
 .heroText .links {
-  margin-top: 0.8rem;
+  margin-top: 0.4rem;
+  gap: 0 1.2rem;
 }
 /* The photograph printed in the page's three inks; the filter is in Hero.tsx. */
 .portrait {
@@ -276,6 +297,27 @@
 .wall[data-ready="false"] .word {
   margin-right: 0.22em;
 }
+.word[data-off="true"] {
+  opacity: 0.2;
+}
+.word {
+  transition: opacity 0.35s;
+}
+.usedIn {
+  min-height: 1.5em;
+  margin-top: 1.1rem;
+  padding: 0 calc(var(--gutter) + 5.5rem) 0 var(--gutter);
+  font-size: clamp(1.05rem, 1.4vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+/* Hold the wall's place while it is measured, so links further down land where they should. */
+@media (scripting: enabled) {
+  .wall[data-ready="false"] {
+    height: 68vh;
+    overflow: hidden;
+  }
+}
 .sunSkills {
   right: 6%;
   top: 34%;
@@ -285,11 +327,11 @@
 
 @media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
   .hero {
+    --name: min(27.4vw, 24svh);
     height: 200vh;
   }
   .name {
     top: 4.6rem;
-    font-size: min(27.4vw, 24svh);
   }
   .heroSun {
     left: 66%;
@@ -299,31 +341,41 @@
   }
   .heroText {
     left: var(--gutter);
-    bottom: calc(2.5vh + 2.3rem);
-    grid-template-columns: minmax(7rem, 34vw) minmax(0, 1fr);
+    bottom: calc(2vh + 1.4rem);
+    grid-template-columns: minmax(6.5rem, 30vw) minmax(0, 1fr);
     gap: 1.1rem;
   }
-  .heroText p {
-    font-size: clamp(0.95rem, 2.3vw, 1.35rem);
+  .heroText .role {
+    font-size: clamp(2rem, 6.4vw, 4rem);
+  }
+  .heroLine {
+    font-size: clamp(0.98rem, 2.3vw, 1.35rem);
     line-height: 1.32;
   }
-  .heroNow {
-    display: none;
+  .proof {
+    font-size: clamp(0.92rem, 2vw, 1.15rem);
   }
   .skills {
     padding: 5rem 0 3rem;
   }
 }
-@media (max-height: 640px) {
-  .heroNow {
+/* Short laptops and short phones: the name and the role stay, the sentence goes. */
+@media (max-height: 740px) {
+  .heroLine {
     display: none;
+  }
+}
+@media (max-height: 740px) and (min-width: 768px) and (orientation: landscape) {
+  .heroText {
+    grid-template-columns: 8.4rem minmax(0, 1fr);
+    row-gap: 0.9rem;
+  }
+  .heroText .role {
+    font-size: min(3vw, 5.4vh);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero {
     height: 100vh;
-  }
-  .join {
-    height: 46vh;
   }
 }

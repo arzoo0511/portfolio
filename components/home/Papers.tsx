@@ -140,7 +140,6 @@ function Sheet({ p, tilt }: { p: Paper; tilt: number }) {
     { still: 1 },
   );
 
-  const overleaf = p.href.includes("overleaf");
   return (
     <div ref={root} className={c.stage}>
       <div className={`${s.pin} ${c.pin}`}>
@@ -197,16 +196,18 @@ function Sheet({ p, tilt }: { p: Paper; tilt: number }) {
           </div>
           <p className={c.after}>
             <b>{p.stampSays}</b>
-            <a
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={s.link}
-              // Reached with Tab, the paper finishes typesetting so the link can be seen.
-              onFocus={(e) => e.target.matches(":focus-visible") && root.current?.scrollIntoView({ block: "end", behavior: "instant" })}
-            >
-              {overleaf ? "Read it on Overleaf" : "See it on GitHub"}
-            </a>
+            {p.href && (
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={s.link}
+                // Reached with Tab, the paper finishes typesetting so the link can be seen.
+                onFocus={(e) => e.target.matches(":focus-visible") && root.current?.scrollIntoView({ block: "end", behavior: "instant" })}
+              >
+                Read it on Overleaf
+              </a>
+            )}
           </p>
         </div>
       </div>

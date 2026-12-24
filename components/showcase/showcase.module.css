@@ -387,6 +387,23 @@
   top: -0.6em;
   font-weight: 400;
 }
+.worst {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px dashed;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.worst b {
+  position: absolute;
+  right: 0;
+  top: 0.35rem;
+  padding: 0 0.3rem;
+  background: #eee7dd;
+  font-weight: 600;
+}
 .rule {
   position: absolute;
   top: 0;
@@ -484,6 +501,83 @@
   mix-blend-mode: difference;
   opacity: 0;
   pointer-events: none;
+}
+
+/* ------------------------------------------------- 3b, 6b. two test benches */
+.nova,
+.delta {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--nav) + 3.5vh) var(--gutter) 0;
+}
+.nova {
+  --ink: #3a0116;
+  --on-ink: #ffd3e0;
+  background: #ff9fbd;
+  padding-bottom: 4.5vh;
+}
+.delta {
+  --ink: #16240a;
+  --on-ink: #d8f34e;
+  background: #d8f34e;
+  cursor: pointer;
+}
+.nova > :not(canvas),
+.delta > :not(canvas) {
+  position: relative;
+  z-index: 1;
+}
+.trialHead {
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) auto;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+}
+.trialHead .beats {
+  margin: 1rem 0 0.6rem;
+}
+.tally {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.tally span {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(5rem, 15vw, 14.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+}
+.tally small {
+  display: block;
+  margin-top: 1rem;
+  font-size: 1em;
+}
+.voices {
+  flex: 1;
+  min-height: 0;
+  margin-block: 1.5vh;
+}
+.delta .voices {
+  margin: 0;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 2.5rem;
+}
+.controls .asks {
+  margin: 0;
+}
+.nova .ask[aria-pressed="true"] {
+  color: #ff9fbd;
+}
+.micRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
 }
 
 /* --------------------------------------------------------- 4. redaction */
@@ -832,8 +926,37 @@
   pointer-events: none;
 }
 .rear {
+  display: grid;
+  place-content: center;
   transform: rotateY(180deg);
   background: #14574f;
+  color: #7cc4b4;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 2.6rem;
+  letter-spacing: -0.05em;
+}
+/* What backs a credential up sits on a darker card, so the two read as a pair. */
+.panel[data-kind="proof"] .front {
+  background: #1f7a6c;
+  color: #f3ffe9;
+}
+.dots {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  fill: #f3ffe9;
+}
+.lit {
+  fill: #ffd43b;
+}
+.panel[data-kind="proof"] .front em {
+  font-style: normal;
+}
+.front .bigProof {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 0.95;
 }
 .front img {
   object-fit: cover;
@@ -878,6 +1001,13 @@ a.front:hover strong {
   padding: var(--gutter);
   pointer-events: none;
 }
+.results {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .flash {
   position: absolute;
   inset: 0;
@@ -889,6 +1019,9 @@ a.front:hover strong {
 /* ---------------------------------------------------------- 10. gravity */
 .finale {
   position: relative;
+  z-index: 1;
+  /* Slides over the end of the tunnel, which has gone white by then. */
+  margin-top: -60vh;
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -1016,9 +1149,47 @@ a.front:hover strong {
     line-height: 1.25;
   }
 
+  /* The name and the number share a line; the words get the full width. */
+  .trialHead {
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 1rem;
+  }
+  .trialHead > div {
+    display: contents;
+  }
+  .trialHead .beats,
+  .trialHead .micRow {
+    grid-column: 1 / -1;
+  }
+  .trialHead .tally {
+    grid-area: 1 / 2;
+  }
+  .trialHead :is(.display, .displaySm) {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+  .tally span {
+    font-size: clamp(3.6rem, 19vw, 8rem);
+  }
+  .tally small {
+    margin-top: 0.5rem;
+    max-width: 10rem;
+    margin-left: auto;
+    font-size: 0.9em;
+    line-height: 1.2;
+  }
+  .controls .ask {
+    padding-inline: 0.8rem;
+  }
+
+  /* The scene at the end has its own button, so this one stays out of the text. */
+  .gravityButton[data-on="false"] {
+    display: none;
+  }
+
   .hanseiText {
     top: auto;
-    bottom: 11vh;
+    bottom: 7vh;
     transform: none;
     width: auto;
     right: var(--gutter);
@@ -1091,7 +1262,17 @@ a.front:hover strong {
 
   .helix {
     left: 50%;
-    top: 58%;
+    top: 60%;
+  }
+  /* Cards wind up to the heading, not over it. */
+  .scene3d {
+    clip-path: inset(calc(var(--nav) + 3vh + 7.6rem) 0 0 0);
+  }
+  .rear {
+    font-size: 1.9rem;
+  }
+  .front .bigProof {
+    font-size: 1.9rem;
   }
   .panel {
     width: 14rem;
@@ -1180,9 +1361,69 @@ a.front:hover strong {
   .ecoRight {
     gap: 1.2rem;
   }
+  /* The spiral laid out flat: every credential next to its evidence. */
+  .spiral {
+    height: auto;
+    padding: calc(var(--nav) + 6vh) var(--gutter) 10vh;
+    cursor: auto;
+  }
+  .spiral :is(.spiralHead, .scene3d, .helix) {
+    position: static;
+    transform: none;
+    perspective: none;
+    clip-path: none;
+  }
+  .dragHint,
+  .rear {
+    display: none;
+  }
+  .helix {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .helix .panel {
+    position: relative;
+    width: auto;
+    height: 12rem;
+    transform: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .helix .front::after {
+    content: none;
+  }
+  .finale {
+    margin-top: 0;
+  }
+  .tunnel {
+    height: auto;
+    padding: calc(var(--nav) + 6vh) var(--gutter) 10vh;
+  }
+  .tunnel .fill {
+    display: none;
+  }
+  .tunnelText {
+    position: static;
+    padding: 0;
+    place-content: start;
+    text-align: left;
+  }
+  .results {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+  }
   .roadText {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 27rem));
+    grid-template-columns: repeat(2, minmax(0, 25rem));
+    justify-content: space-between;
     gap: 2rem;
     right: var(--gutter);
     max-width: none;
@@ -1209,6 +1450,15 @@ a.front:hover strong {
   }
   .hansei {
     min-height: 66rem;
+  }
+  .nova,
+  .delta {
+    height: auto;
+    min-height: 100svh;
+  }
+  .voices {
+    flex: none;
+    height: 42svh;
   }
   .eco,
   .road {

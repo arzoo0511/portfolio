@@ -4,7 +4,7 @@ import PrintHead from "@/components/home/PrintHead";
 export default function Page() {
   return (
     <>
-      <PrintHead pencil />
+      <PrintHead />
       <Home />
     </>
   );

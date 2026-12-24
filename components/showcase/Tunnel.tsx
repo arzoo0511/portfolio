@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef } from "react";
-import { photos } from "@/lib/showcase";
+import { photos, results } from "@/lib/showcase";
 import type { TunnelScene } from "./tunnelScene";
 import { ease, span, useScene, useStage } from "./stage";
 import css from "./showcase.module.css";
@@ -13,8 +13,8 @@ export default function Tunnel() {
   const flash = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
-    const m = await import("./tunnelScene");
-    return (c: HTMLCanvasElement) => m.createTunnel(c, photos.map((x) => x.src));
+    const [m] = await Promise.all([import("./tunnelScene"), document.fonts.load("800 40px Unbounded").catch(() => [])]);
+    return (c: HTMLCanvasElement) => m.createTunnel(c, results, photos.map((x) => x.src));
   }, []);
   const scene = useScene<TunnelScene>(canvas, load);
 
@@ -23,12 +23,12 @@ export default function Tunnel() {
     (f) => {
       scene.current?.frame(f);
       if (text.current) {
-        const o = f.reduced ? 1 : 1 - span(f.p, 0.1, 0.3);
+        const o = f.reduced ? 1 : 1 - span(f.p, 0.09, 0.19);
         text.current.style.opacity = String(o);
-        text.current.style.transform = `scale(${f.reduced ? 1 : 1 + ease(span(f.p, 0, 0.3)) * 1.6})`;
+        text.current.style.transform = `scale(${f.reduced ? 1 : 1 + ease(span(f.p, 0, 0.2)) * 1.6})`;
         text.current.style.visibility = o > 0.01 ? "visible" : "hidden";
       }
-      const w = f.reduced ? 0 : ease(span(f.p, 0.86, 0.99));
+      const w = f.reduced ? 0 : ease(span(f.p, 0.72, 0.83));
       if (flash.current) flash.current.style.opacity = String(w);
       if (root.current) {
         root.current.dataset.navBg = w > 0.5 ? "#fafaf8" : "#07070c";
@@ -39,7 +39,7 @@ export default function Tunnel() {
   );
 
   return (
-    <section ref={root} className={css.stage} style={{ "--len": 420 } as React.CSSProperties} data-nav-bg="#07070c" data-nav-ink="#ffffff" aria-label="All of it at once">
+    <section ref={root} className={css.stage} style={{ "--len": 400 } as React.CSSProperties} data-nav-bg="#07070c" data-nav-ink="#ffffff" aria-label="All of it at once">
       <div className={`${css.pin} ${css.tunnel}`}>
         <div className={css.fill} aria-hidden>
           <canvas ref={canvas} className={css.canvas} />
@@ -49,6 +49,13 @@ export default function Tunnel() {
             All of it, at once
           </h2>
         </div>
+        <ul className={css.results}>
+          {results.map((r) => (
+            <li key={r.big}>
+              {r.big} {r.small}
+            </li>
+          ))}
+        </ul>
         <div ref={flash} className={css.flash} aria-hidden />
       </div>
     </section>

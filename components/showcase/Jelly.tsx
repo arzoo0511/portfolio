@@ -92,7 +92,7 @@ export default function Jelly() {
     <section ref={root} className={css.jelly} data-nav-bg="#fff7fb" data-nav-ink="#2b0f22" aria-labelledby="jelly">
       <div className={css.jellyHead}>
         <h2 id="jelly" className={css.displaySm} data-fall>
-          Seven more, set in jelly
+          Five more, set in jelly
         </h2>
         <p className={css.lead} data-fall>
           Scroll fast. Then stop.

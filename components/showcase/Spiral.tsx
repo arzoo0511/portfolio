@@ -1,16 +1,77 @@
 "use client";
 
-// Credentials and pictures on one long spiral. Scroll winds it, dragging spins it.
+// Credentials on one long spiral, each followed by the thing that backs it up: a
+// picture of the work, or its number drawn as dots. Scroll winds it, dragging spins it.
 
 import Image from "next/image";
 import { useRef } from "react";
-import { credentials, photos } from "@/lib/showcase";
+import { credentials, type Proof } from "@/lib/showcase";
 import { clamp, damp, lerp, useStage } from "./stage";
 import css from "./showcase.module.css";
 
-type Panel = { kind: "cred"; i: number } | { kind: "photo"; i: number };
-const PANELS: Panel[] = credentials.flatMap((_, i) => [{ kind: "cred", i } as Panel, { kind: "photo", i: i % photos.length } as Panel]);
+const PANELS = credentials.length * 2; // each credential, then what backs it up
 const STEP = 360 / 7;
+
+/** Dots in rows, the best ones lit. `only` lights a single place, not everyone up to it. */
+function Dots({ dots: [across, down], lit, only }: { dots: [number, number]; lit: number; only?: boolean }) {
+  const id = `d${across}x${down}`;
+  const r = across > 60 ? 0.36 : 0.32;
+  const last = { x: (lit - 1) % across, y: Math.floor((lit - 1) / across) };
+  return (
+    <svg viewBox={`0 0 ${across} ${down}`} className={css.dots}>
+      <pattern id={id} width="1" height="1" patternUnits="userSpaceOnUse">
+        <circle cx="0.5" cy="0.5" r={r} />
+      </pattern>
+      <rect width={across} height={down} fill={`url(#${id})`} opacity={only || lit < across * down ? 0.34 : 1} />
+      {only ? (
+        <circle cx={last.x + 0.5} cy={last.y + 0.5} r="0.85" className={css.lit} />
+      ) : (
+        lit < across * down &&
+        Array.from({ length: lit }, (_, i) => i)
+          .map((i) => <circle key={i} cx={(i % across) + 0.5} cy={Math.floor(i / across) + 0.5} r={r + 0.06} className={css.lit} />)
+      )}
+    </svg>
+  );
+}
+
+/** Candles inside bands that breathe with the size of the moves. A drawing, not data. */
+const cut = (v: number) => Math.round(v * 100) / 100; // the server and the browser round sines differently
+const CANDLES = Array.from({ length: 17 }, (_, i) => {
+  const wild = 5 + 13 * Math.exp(-(((i - 9.5) / 3.4) ** 2));
+  const mid = 34 - i * 0.7 + Math.sin(i * 1.1) * wild * 0.42;
+  return { x: cut(6 + i * 6.8), mid: cut(mid), wild: cut(wild), up: Math.sin(i * 2.3 + 1) > -0.1, body: cut(wild * (0.35 + 0.3 * Math.abs(Math.sin(i * 1.7)))) };
+});
+function Candles() {
+  const edge = (s: number) => CANDLES.map((k) => `${k.x},${cut(34 - (k.x - 6) * 0.1 + s * k.wild * 1.55)}`);
+  return (
+    <svg viewBox="0 0 121 66" className={css.dots}>
+      <polygon points={[...edge(-1), ...edge(1).reverse()].join(" ")} opacity="0.16" />
+      {CANDLES.map((k) => (
+        <g key={k.x} className={k.up ? css.lit : undefined}>
+          <rect x={cut(k.x - 0.4)} y={cut(k.mid - k.body * 1.25)} width="0.8" height={cut(k.body * 2.5)} />
+          <rect x={cut(k.x - 2)} y={cut(k.mid - k.body * 0.7)} width="4" height={cut(k.body * 1.4)} rx="0.6" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function Evidence({ proof }: { proof: Proof }) {
+  if ("photo" in proof) return <Image src={proof.photo} alt="" fill sizes="320px" draggable={false} />;
+  if ("big" in proof)
+    return (
+      <>
+        <span>{proof.note}</span>
+        <strong className={css.bigProof}>{proof.big}</strong>
+      </>
+    );
+  return (
+    <>
+      {"dots" in proof ? <Dots {...proof} /> : <Candles />}
+      <em>{proof.note}</em>
+    </>
+  );
+}
 
 export default function Spiral() {
   const root = useRef<HTMLElement>(null);
@@ -21,12 +82,12 @@ export default function Spiral() {
     root,
     ({ p, dt, w, h, reduced }) => {
       const s = d.current;
-      s.base = p * (PANELS.length - 2);
+      s.base = p * (PANELS - 2);
       if (!s.on) {
         s.goal += s.v * dt;
         s.v *= Math.exp(-2.4 * dt);
         // Never let a hard throw spin the last card out of reach.
-        const over = clamp(s.base + s.goal, 0, PANELS.length - 1) - (s.base + s.goal);
+        const over = clamp(s.base + s.goal, 0, PANELS - 1) - (s.base + s.goal);
         s.goal += over * damp(5, dt);
       }
       s.now = reduced ? s.goal : lerp(s.now, s.goal, damp(14, dt));
@@ -56,7 +117,7 @@ export default function Spiral() {
   };
 
   return (
-    <section ref={root} className={css.stage} style={{ "--len": 420 } as React.CSSProperties} data-nav-bg="#0c3b36" data-nav-ink="#f3ffe9" aria-labelledby="credentials">
+    <section ref={root} className={css.stage} style={{ "--len": 330 } as React.CSSProperties} data-nav-bg="#0c3b36" data-nav-ink="#f3ffe9" aria-labelledby="credentials">
       <div
         className={`${css.pin} ${css.spiral}`}
         onPointerDown={(e) => {
@@ -79,24 +140,13 @@ export default function Spiral() {
           <h2 id="credentials" className={css.displaySm} data-fall>
             Certified, published, ranked
           </h2>
-          <p className={css.lead} data-fall>
+          <p className={`${css.lead} ${css.dragHint}`} data-fall>
             Drag to spin it.
           </p>
         </div>
         <div className={css.scene3d}>
           <div ref={helix} className={css.helix}>
-            {PANELS.map((x, n) => {
-              if (x.kind === "photo") {
-                return (
-                  <div key={n} className={css.panel} aria-hidden>
-                    <div className={css.front}>
-                      <Image src={photos[x.i].src} alt="" fill sizes="320px" draggable={false} />
-                    </div>
-                    <div className={css.rear} />
-                  </div>
-                );
-              }
-              const c = credentials[x.i];
+            {credentials.flatMap((c, i) => {
               const inner = (
                 <>
                   <span>{c.kind}</span>
@@ -104,18 +154,29 @@ export default function Spiral() {
                   <em>{c.org}</em>
                 </>
               );
-              return (
-                <div key={n} className={css.panel} data-kind={x.i === 0 ? "star" : "cred"}>
+              const rear = (
+                <div className={css.rear} aria-hidden>
+                  {c.back}
+                </div>
+              );
+              return [
+                <div key={c.title} className={css.panel} data-kind={i === 0 ? "star" : "cred"}>
                   {c.href ? (
-                    <a className={css.front} href={c.href} target="_blank" rel="noopener noreferrer" onFocus={() => bring(n)} draggable={false}>
+                    <a className={css.front} href={c.href} target="_blank" rel="noopener noreferrer" onFocus={() => bring(i * 2)} draggable={false}>
                       {inner}
                     </a>
                   ) : (
                     <div className={css.front}>{inner}</div>
                   )}
-                  <div className={css.rear} />
-                </div>
-              );
+                  {rear}
+                </div>,
+                <div key={`${c.title}, proof`} className={css.panel} data-kind="proof">
+                  <div className={css.front} aria-hidden>
+                    <Evidence proof={c.proof} />
+                  </div>
+                  {rear}
+                </div>,
+              ];
             })}
           </div>
         </div>

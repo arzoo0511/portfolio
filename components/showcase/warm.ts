@@ -4,7 +4,8 @@
 
 import * as THREE from "three";
 
-const nextFrame = () => new Promise<void>((done) => setTimeout(done, 20));
+/** Lets the page draw a frame before the next piece of work. */
+export const nextFrame = () => new Promise<void>((done) => setTimeout(done, 20));
 
 export async function warmUp(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, extra: THREE.Texture[] = []) {
   await renderer.compileAsync(scene, camera);

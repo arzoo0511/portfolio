@@ -64,7 +64,7 @@
     "id": "sing",
     "text": "You don’t want to hear me sing.",
     "mood": "happy",
-    "rule": "\\b(sing|song)\\b"
+    "rule": "\\b(sing|song|music|tune)\\b"
   },
   {
     "id": "sleepy",
@@ -87,6 +87,142 @@
     ]
   },
   {
+    "id": "help",
+    "text": "Ask about Arzoo’s best project, jobs, papers or prizes. Or just tell me you’re cold.",
+    "mood": "happy",
+    "rule": "\\bhelp\\b|what (can|should|could|do) i (ask|say|do)|what (else )?(can|do) you (tell|answer|know)|\\b(options|commands)\\b|what now",
+    "like": [
+      "give me ideas",
+      "i don't know what to say"
+    ],
+    "speak": "Ask about Arzu's best project, jobs, papers, or prizes. Or just tell me you're cold."
+  },
+  {
+    "id": "visits",
+    "text": "There’s a counter at the top. You’re already in it.",
+    "mood": "wide",
+    "rule": "\\bvisit(s|ors?|ed)?\\b|\\bhow many people\\b|\\bcounter\\b|\\btraffic to\\b",
+    "go": "top"
+  },
+  {
+    "id": "site",
+    "text": "This is Arzoo’s site. I only live in the corner of it.",
+    "mood": "happy",
+    "rule": "\\b(site|website|web ?page)\\b|this page",
+    "like": [
+      "did you make this portfolio yourself"
+    ],
+    "speak": "This is Arzu's site. I only live in the corner of it."
+  },
+  {
+    "id": "hire",
+    "text": "Good choice. Here’s how to reach Arzoo.",
+    "mood": "happy",
+    "rule": "\\b(hire|hiring|recruit\\w*|job|interview|open to work)\\b",
+    "like": [
+      "we have an opening",
+      "can arzoo work with us"
+    ],
+    "go": "connect",
+    "speak": "Good choice. Here is how to reach Arzu."
+  },
+  {
+    "id": "direct",
+    "text": "That one is for Arzoo to answer. Here’s how to ask.",
+    "speak": "That one is for Arzu to answer. Here is how to ask.",
+    "mood": "happy",
+    "rule": "\\brelocat\\w*|\\bvisa\\b|\\bsalary\\b|\\bnotice period\\b|\\bremote(ly)?\\b|\\bhybrid\\b|\\bon.?site\\b|looking for\\W*$|want(s)? next|\\bexpect\\w* (ctc|pay)|\\bavailab\\w*|start date",
+    "go": "connect"
+  },
+  {
+    "id": "decide",
+    "text": "Four parcels on a belt. You decide which ones ship, then Arzoo tells you what really happened.",
+    "speak": "Four parcels on a belt. You decide which ones ship, then Arzu tells you what really happened.",
+    "mood": "happy",
+    "rule": "\\bdeci(de|sions?)\\b|\\bjudge?ment\\b|\\bship(ping|ped)?\\b|\\bparcels?\\b|\\bfail(ed|ures?)?\\b|\\bmistakes?\\b|went wrong|didn't work",
+    "go": "decisions"
+  },
+  {
+    "id": "best",
+    "text": "Me, obviously. After me, the one that stops ID and phone numbers leaking out of voice calls.",
+    "mood": "happy",
+    "rule": "\\bproud\\w*|\\b(best|favou?rite|strongest|proud\\w*|coolest|biggest|top|main|most \\w+)\\b.*\\b(project|work|thing|piece|one)s?\\b",
+    "like": [
+      "which project should i look at first",
+      "where should i start"
+    ],
+    "go": "redaction",
+    "speak": "Me, obviously. After me, the one that stops I.D. and phone numbers leaking out of voice calls."
+  },
+  {
+    "id": "nova",
+    "text": "An offline assistant for Android. Arzoo ran 2,880 speech tests on it, and found 12 faults in the test setup.",
+    "mood": "happy",
+    "rule": "\\bnova\\b|\\bandroid\\b",
+    "go": "nova",
+    "speak": "An offline assistant for Android. Arzu ran two thousand, eight hundred and eighty speech tests on it, and found twelve faults in the test setup."
+  },
+  {
+    "id": "satja",
+    "text": "It drives through traffic jams on roads without lanes, in simulation. It blocked all 104 unsafe plans thrown at it.",
+    "mood": "happy",
+    "rule": "\\bsa ?-?tja\\b|traffic.?jam|\\blanes?\\b|self.?driving|autonomous|\\bsimulat\\w*|trajectory",
+    "go": "sa-tja",
+    "speak": "It drives through traffic jams, on roads without lanes, in simulation. It blocked all one hundred and four unsafe plans thrown at it."
+  },
+  {
+    "id": "delta",
+    "text": "A voice agent for a demo car brand. It got 48 of 49 questions right, and never bluffed on the trick ones.",
+    "mood": "happy",
+    "rule": "\\bdelta\\b|car brand|\\bhalluc\\w*",
+    "like": [
+      "does it make things up"
+    ],
+    "go": "delta",
+    "speak": "A voice agent for a demo car brand. It got forty eight of forty nine questions right, and never bluffed on the trick ones."
+  },
+  {
+    "id": "english",
+    "text": "Only English on this page. Some of my cousins in the projects speak Hindi.",
+    "mood": "happy",
+    "rule": "\\bspeak \\w+|\\bhindi\\b|\\bhinglish\\b|\\btamil\\b"
+  },
+  {
+    "id": "certs",
+    "text": "An AWS machine learning engineer certification, and four from NPTEL. One of those was top five percent of 8,415 people.",
+    "mood": "happy",
+    "rule": "\\baws\\b|\\bcertif\\w*|\\bnptel\\b|\\bamazon\\b|\\bqualif\\w*",
+    "speak": "An A.W.S. machine learning engineer certification, and four from N.P.T.E.L. One of those was top five percent, of more than eight thousand people."
+  },
+  {
+    "id": "awards",
+    "text": "26th of over 500 teams at Smart India Hackathon, and a top 50 mentor in GirlScript Summer of Code.",
+    "mood": "happy",
+    "rule": "\\b(awards?|prizes?|won|win|hackathons?|achiev\\w*|rank\\w*|accomplish\\w*)\\b",
+    "speak": "Twenty sixth of over five hundred teams at Smart India Hackathon, and a top fifty mentor in Girl Script Summer of Code."
+  },
+  {
+    "id": "study",
+    "text": "Computer science and AI at Bennett University. Graduating in May 2027.",
+    "mood": "happy",
+    "rule": "\\b(stud(y|ies|ying|ied)|degree|universit\\w*|college|school|graduat\\w*|educat\\w*|s?c?gpa|grades?|bennett)\\b",
+    "speak": "Computer science and A.I. at Bennet University. Graduating in May, twenty twenty seven."
+  },
+  {
+    "id": "where",
+    "text": "Delhi, India. The station clock on this site keeps the time there.",
+    "mood": "happy",
+    "rule": "\\b(based|located?|location|city|country|time ?zone|india|delhi)\\b|where (is|'s|does|do) (arzoo|he|she|they)( live| stay| from)?\\W*$"
+  },
+  {
+    "id": "knows",
+    "text": "Check the toolbox. Point at a word and it says where Arzoo used it.",
+    "mood": "happy",
+    "rule": "\\b(pytorch|tensorflow|python|typescript|langchain|langgraph|llms?|rag|retrieval|docker|sql|fastapi|machine learning|deep learning|fine.?tun\\w*|computer vision|whisper|onnx|llama)\\b",
+    "go": "skills",
+    "speak": "Check the toolbox. Point at a word, and it says where Arzu used it."
+  },
+  {
     "id": "hello",
     "text": "Hi. I’m Dino. Ask me about Arzoo, or tell me to lock something.",
     "mood": "happy",
@@ -95,20 +231,20 @@
       "what's up",
       "how are you"
     ],
-    "speak": "Hi. I'm Dino. Ask me about Ar-zoo, or tell me to lock something."
+    "speak": "Hi. I'm Dino. Ask me about Arzu, or tell me to lock something."
   },
   {
     "id": "who",
-    "text": "I’m Dino, a voice assistant for the car. The real me runs in the dashboard and never calls the cloud.",
+    "text": "I’m Dino, a voice assistant for the car. The real me runs without the cloud. On this page I only have a few lines.",
     "mood": "happy",
-    "rule": "who are you|what are you|your name|what (do|can) you do|introduce yourself"
+    "rule": "about yourself|who are you|what are you\\W*$|your name|what (do|can) you do|introduce yourself"
   },
   {
     "id": "maker",
     "text": "That was Arzoo, as an AI intern at Deloitte.",
     "mood": "happy",
-    "rule": "who (made|built|created|designed|invented) (you|dino|this)|your (maker|creator)",
-    "speak": "That was Ar-zoo, as an A.I. intern, at Deloyt."
+    "rule": "who (made|built|created|designed|invented|coded) (you|dino|this|it)|your (maker|creator)",
+    "speak": "That was Arzu, as an A.I. intern, at Deloyt."
   },
   {
     "id": "how",
@@ -118,7 +254,7 @@
   },
   {
     "id": "fast",
-    "text": "A tenth of a second when I don’t have to think. About ten seconds when I do.",
+    "text": "Under five milliseconds for a command I already know. About ten seconds when I have to think.",
     "mood": "happy",
     "rule": "how (fast|quick)|latency|\\bspeed\\b"
   },
@@ -168,35 +304,12 @@
     "rule": "\\b(bye|goodbye|see you|good night)\\b"
   },
   {
-    "id": "hire",
-    "text": "Good choice. Here’s how to reach Arzoo.",
-    "mood": "happy",
-    "rule": "\\b(hire|hiring|recruit\\w*|job|available)\\b",
-    "like": [
-      "we have an opening",
-      "can arzoo work with us"
-    ],
-    "go": "connect",
-    "speak": "Good choice. Here is how to reach Ar-zoo."
-  },
-  {
     "id": "contact",
     "text": "Here’s how to reach Arzoo.",
     "mood": "happy",
-    "rule": "\\b(contact|email|e-mail|reach|linkedin|get in touch)\\b",
+    "rule": "\\b(contact|email|e-mail|reach|linkedin|github|phone|call|get in touch|talk to arzoo)\\b",
     "go": "connect",
-    "speak": "Here is how to reach Ar-zoo."
-  },
-  {
-    "id": "projects",
-    "text": "Here are the projects.",
-    "mood": "happy",
-    "rule": "\\bprojects\\b|\\bportfolio\\b|\\ball projects?\\b",
-    "like": [
-      "what has arzoo built",
-      "show me the work"
-    ],
-    "go": "projects"
+    "speak": "Here is how to reach Arzu."
   },
   {
     "id": "papers",
@@ -206,12 +319,30 @@
     "go": "publications"
   },
   {
+    "id": "projects",
+    "text": "Here are the projects.",
+    "mood": "happy",
+    "rule": "\\bprojects\\b|\\bportfolio\\b|\\ball projects?\\b|\\bbuilt\\b",
+    "like": [
+      "what has arzoo built",
+      "show me the work"
+    ],
+    "go": "projects"
+  },
+  {
+    "id": "lead",
+    "text": "Here is the crowd. Try leading them.",
+    "mood": "happy",
+    "rule": "\\b(lead|leader|leadership|community|mentor\\w*|volunteer\\w*|workshops?|open.?source)\\b",
+    "go": "leadership"
+  },
+  {
     "id": "work",
     "text": "Here’s where Arzoo has worked.",
     "mood": "happy",
-    "rule": "\\b(experience|worked|career|deloitte|univest|internships?)\\b",
+    "rule": "\\b(experience|worked|works?|career|deloitte|univest|intern\\w*|employer|jobs)\\b",
     "go": "experience",
-    "speak": "Here is where Ar-zoo has worked."
+    "speak": "Here is where Arzu has worked."
   },
   {
     "id": "skills",
@@ -219,13 +350,6 @@
     "mood": "happy",
     "rule": "\\b(skills?|tools?|toolbox|stack|languages?)\\b",
     "go": "skills"
-  },
-  {
-    "id": "lead",
-    "text": "Here is the crowd. Try leading them.",
-    "mood": "happy",
-    "rule": "\\b(lead|leader|leadership|community|mentor\\w*)\\b",
-    "go": "leadership"
   },
   {
     "id": "blog",
@@ -257,18 +381,10 @@
     "go": "ink"
   },
   {
-    "id": "music",
-    "text": "A year of GitHub, as music.",
-    "mood": "happy",
-    "speak": "A year of git hub, as music.",
-    "rule": "\\b(music|github|commits?|tune)\\b",
-    "go": "music"
-  },
-  {
     "id": "hansei",
     "text": "A trading agent that keeps score of its own mistakes. I wouldn’t need one.",
     "mood": "happy",
-    "rule": "\\bhans?e?i\\b|\\bhan say\\b|\\btrading\\b|\\bscaata\\b|\\bscatter\\b",
+    "rule": "\\bhans?e?i\\b|\\bhan say\\b|\\btrad(ing|er|es?)\\b|\\bscaata\\b|\\bscatter\\b|\\bstocks?\\b|\\bfinance\\b",
     "go": "hansei"
   },
   {
@@ -280,9 +396,9 @@
   },
   {
     "id": "redact",
-    "text": "It blacks out card numbers people say out loud.",
+    "text": "It blacks out the private numbers people say out loud.",
     "mood": "happy",
-    "rule": "\\bredact\\w*\\b|\\bpii\\b|\\bindic\\b",
+    "rule": "\\bleak\\w*|\\bredact\\w*\\b|\\bpii\\b|\\bindic\\b|personal data|\\baadhaar\\b",
     "go": "redaction"
   },
   {
@@ -308,15 +424,16 @@
   },
   {
     "id": "arzoo",
-    "text": "Arzoo builds things that see, listen and decide. Traffic-jam assist, trading agents, and me.",
+    "text": "Arzoo is an AI engineer, interning at Deloitte, who builds things that listen, then tries hard to catch them out. I should know.",
     "mood": "happy",
-    "rule": "(who is|who's|about|tell me about) arzoo|what does arzoo",
-    "speak": "Ar-zoo builds things that see, listen, and decide. Traffic jam assist, trading agents, and me."
+    "rule": "(who is|who's|about|tell me about|introduce|describe|summar\\w+) arzoo|what does arzoo|who (is|are) (she|he|they|this)\\W*$",
+    "speak": "Arzu is an A.I. engineer, interning at Deloyt, who builds things that listen, then tries hard to catch them out. I should know."
   },
   {
     "id": "open",
-    "text": "That one would wake my language model. On this page I only have a few lines. Try asking who made me.",
-    "mood": "think"
+    "text": "That one would wake my language model, and here I only have a few lines. Try one of the buttons.",
+    "mood": "think",
+    "speak": "That one would wake up my language model, and here I only have a few lines. Try one of the buttons."
   },
   {
     "id": "again",

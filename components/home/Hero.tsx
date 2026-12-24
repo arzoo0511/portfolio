@@ -3,11 +3,12 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { profile } from "@/lib/data";
+import { profile, socials } from "@/lib/data";
 import { hero as copy } from "@/lib/home";
 import { damp, ease, isNarrow, lerp, pointer, span, useStage } from "@/components/showcase/stage";
 import { hero } from "./ground";
 import { SETS, useInk } from "./ink";
+import Visits from "./Visits";
 import s from "./home.module.css";
 
 /** Draws the name exactly where the heading sits, so the glass can bend it. */
@@ -66,6 +67,7 @@ export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const name = useRef<HTMLHeadingElement>(null);
   const text = useRef<HTMLDivElement>(null);
+  const count = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = name.current!;
@@ -99,11 +101,12 @@ export default function Hero() {
       hero.bend = lerp(1.9, 3.2, open);
       hero.melt = ease(span(f.p, 0.42, 0.88));
       hero.fade = span(f.p, 0.86, 1);
-      if (text.current) {
-        const out = span(f.p, 0.1, 0.34);
-        text.current.style.opacity = String(1 - out);
-        text.current.style.transform = `translateY(${-ease(out) * 60}px)`;
-        text.current.style.visibility = out >= 1 ? "hidden" : "visible";
+      const out = span(f.p, 0.1, 0.34);
+      for (const el of [text.current, count.current]) {
+        if (!el) continue;
+        el.style.opacity = String(1 - out);
+        el.style.transform = `translateY(${-ease(out) * 60}px)`;
+        el.style.visibility = out >= 1 ? "hidden" : "visible";
       }
     },
     { still: 0 },
@@ -123,21 +126,32 @@ export default function Hero() {
             <i />
           </span>
         </h1>
+        <div ref={count} className={s.heroCount}>
+          <Visits />
+        </div>
         <div ref={text} className={s.heroText}>
+          <p className={s.role}>{copy.role}</p>
           <div className={s.portrait}>
             <PrintFilter />
             <Image style={{ filter: "url(#three-inks)" }} src={profile.avatar!} alt="Arzoo Rai" width={512} height={768} sizes="(max-width: 767px) 34vw, 220px" priority />
           </div>
           <div>
-            <p>{copy.line}</p>
-            <p className={s.heroNow}>{copy.now}</p>
+            <p className={s.heroLine}>{copy.line}</p>
+            <ul className={s.proof}>
+              {copy.proof.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
             <div className={s.links}>
-              <a href="#projects" className={s.link}>
-                See the projects
-              </a>
+              <Link href="/projects" className={s.link}>
+                Projects
+              </Link>
               <Link href="/resume" className={s.link}>
                 Résumé
               </Link>
+              <a href={socials.email} className={s.link}>
+                Email me
+              </a>
             </div>
           </div>
         </div>

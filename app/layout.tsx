@@ -1,29 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import "./fonts.css";
 import "./globals.css";
 import StarBanner from "@/components/StarBanner";
 import Navbar from "@/components/Navbar";
 
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "portfolio-three-nu-11f7kosxp6.vercel.app";
+
 export const metadata: Metadata = {
   title: "Arzoo Rai · AI / ML Engineer",
   description:
-    "Portfolio of Arzoo Rai, an AI/ML engineer building intelligent systems: offline voice assistants, RAG agents, computer vision and trading agents.",
-  metadataBase: new URL("https://arzoorai.dev"),
-  openGraph: {
-    title: "Arzoo Rai · AI / ML Engineer",
-    description:
-      "Intelligent systems that see, listen and decide. LLMs and RAG · Speech · Computer vision.",
-    type: "website",
-  },
+    "Portfolio of Arzoo Rai, an AI and machine learning engineer: offline voice assistants, retrieval, computer vision, and the tests behind them.",
+  metadataBase: new URL(`https://${host}`),
+  // Pages without their own words here share these; the picture is app/opengraph-image.jpg.
+  openGraph: { siteName: "Arzoo Rai", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
   themeColor: "#fafaf8",
 };
-
-// Loaded at runtime via <link> (React 19 hoists these to <head>) so the build
-// never blocks on a font-server fetch.
-const FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Baskerville:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap";
 
 export default function RootLayout({
   children,
@@ -32,15 +27,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link rel="stylesheet" href={FONTS_HREF} />
-      </head>
       <body className="antialiased bg-[var(--color-bg)] text-[var(--color-foreground)] font-sans">
         <StarBanner />
         <Navbar />

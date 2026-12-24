@@ -35,6 +35,13 @@ export default function Contact() {
   // Seals are read down the right column first.
   const order = letters.length === 4 ? [2, 0, 3, 1] : letters.length === 2 ? [0, 1] : letters.map((_, i) => i);
 
+  const [copied, setCopied] = useState(false);
+  const copy = () =>
+    navigator.clipboard?.writeText(profile.email).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+
   const who = name.trim();
   const subject = encodeURIComponent(`${who}, about ${topic}`);
   const body = encodeURIComponent(`Dear ${profile.first},\n\nI’m ${who}, and I’d like to talk about ${topic}.\n\n`);
@@ -57,9 +64,15 @@ export default function Contact() {
           <h2 id="contact-title" className={s.title}>
             {contact.title}
           </h2>
-          <a className={c.mail} href={socials.email}>
-            {profile.email}
-          </a>
+          <div className={c.mailRow}>
+            <a className={c.mail} href={socials.email}>
+              {profile.email}
+            </a>
+            <button type="button" className={c.copy} onClick={copy}>
+              {copied ? "Copied" : "Copy"}
+              <span className={s.hidden}> the address</span>
+            </button>
+          </div>
           <ul className={c.links}>
             {LINKS.map((l) => (
               <li key={l.label}>
@@ -135,7 +148,7 @@ export default function Contact() {
           Swap the colours
         </button>
         <a href={repo.url} target="_blank" rel="noopener noreferrer">
-          Source on GitHub
+          Star this site on GitHub
         </a>
       </footer>
     </section>

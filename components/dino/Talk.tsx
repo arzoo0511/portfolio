@@ -8,7 +8,7 @@ import { listensLocally } from "./voice";
 import { TROUBLE, type useDino } from "./useDino";
 import css from "./talk.module.css";
 
-const HINTS = ["Who made you?", "Tell me a joke", "How do you work?", "Take me to the papers", "I’m freezing"];
+const HINTS = ["What can I ask?", "Tell me a joke", "What’s the best project?", "Show me the papers", "I’m freezing"];
 
 export function Talk({ d, className = "" }: { d: ReturnType<typeof useDino>; className?: string }) {
   const [text, setText] = useState("");

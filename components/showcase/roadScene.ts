@@ -1,9 +1,11 @@
 // The page stands up like a page, falls flat, and turns out to be a road. You
 // drive over the writing, through traffic, into the sunset. Move the cursor to steer.
+// In the second half the car plans: a fan of paths, each cut short where it would hit
+// somebody, and the best of the rest drawn thick.
 
 import * as THREE from "three";
 import { clamp, damp, ease, lerp, pointer, span, type Frame } from "./stage";
-import { warmUp } from "./warm";
+import { nextFrame, warmUp } from "./warm";
 
 const WIDTH = 36;
 const LONG = 58; // later sheets are stretched, the way road markings are
@@ -51,7 +53,7 @@ function sheetTexture(s: Sheet, page: number | null) {
   return t;
 }
 
-export function createRoad(canvas: HTMLCanvasElement, sheets: Sheet[]) {
+export async function createRoad(canvas: HTMLCanvasElement, sheets: Sheet[]) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setClearColor(PAPER);
   const scene = new THREE.Scene();
@@ -123,7 +125,8 @@ export function createRoad(canvas: HTMLCanvasElement, sheets: Sheet[]) {
   const road = new THREE.Group();
   const paint: THREE.MeshBasicMaterial[] = [];
   let run = 0;
-  sheets.forEach((s, i) => {
+  for (const [i, s] of sheets.entries()) {
+    await nextFrame();
     const len = i === 0 ? PAGE : LONG;
     const m = new THREE.MeshBasicMaterial({ map: sheetTexture(s, i === 0 ? PAGE : null) });
     paint.push(m);
@@ -131,7 +134,8 @@ export function createRoad(canvas: HTMLCanvasElement, sheets: Sheet[]) {
     o.position.y = run + len / 2;
     road.add(o);
     run += len;
-  });
+  }
+  await nextFrame();
   const tail = new THREE.Mesh(new THREE.PlaneGeometry(WIDTH, 420), new THREE.MeshBasicMaterial({ color: PAPER }));
   tail.position.y = run + 210;
   road.add(tail);
@@ -266,6 +270,90 @@ export function createRoad(canvas: HTMLCanvasElement, sheets: Sheet[]) {
     return { ...v, x, z, edges, tag, seed: i * 1.7 };
   });
 
+  /* the paths it is weighing up */
+  const PLANS = 13;
+  const STEPS = 30;
+  const AHEAD = 8; // they start this far in front of the camera
+  const REACH = 46;
+  const fanPos = new Float32Array(PLANS * STEPS * 6 * 3);
+  const fanCol = new Float32Array(PLANS * STEPS * 6 * 4);
+  const fanGeo = new THREE.BufferGeometry();
+  fanGeo.setAttribute("position", new THREE.BufferAttribute(fanPos, 3));
+  fanGeo.setAttribute("color", new THREE.BufferAttribute(fanCol, 4));
+  const fan = new THREE.Mesh(fanGeo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide }));
+  fan.frustumCulled = false;
+  scene.add(fan);
+  const crossGeo = new THREE.PlaneGeometry(2.1, 0.42);
+  const crossMat = new THREE.MeshBasicMaterial({ color: 0xe0182d, fog: false, transparent: true, side: THREE.DoubleSide });
+  const crosses = Array.from({ length: PLANS }, () => {
+    const g = new THREE.Group();
+    for (const a of [Math.PI / 4, -Math.PI / 4]) {
+      const o = new THREE.Mesh(crossGeo, crossMat);
+      o.rotation.z = a;
+      g.add(o);
+    }
+    g.position.y = 1.4;
+    scene.add(g);
+    return g;
+  });
+  const BAD = [0.88, 0.09, 0.18];
+  const FINE = [0.23, 0.07, 0.22];
+  const BEST = [0, 0.56, 0.42];
+  const stop = new Float32Array(PLANS).fill(1); // how far along each one gets, eased so it does not flicker
+  const sideways = (i: number, u: number, x0: number) => {
+    const end = ((i / (PLANS - 1)) * 2 - 1) * 13.5;
+    return x0 + (end - x0) * ease(clamp(u * 1.15));
+  };
+  const drawFan = (x0: number, z0: number, seen: number, aim: number, dt: number, still: boolean) => {
+    fan.visible = seen > 0.01;
+    crossMat.opacity = seen;
+    let best = -1;
+    let cost = 1e9;
+    const hit = new Float32Array(PLANS).fill(1);
+    for (let i = 0; i < PLANS; i++) {
+      for (let k = 1; k <= STEPS && hit[i] === 1; k++) {
+        const u = k / STEPS;
+        const x = sideways(i, u, x0);
+        const z = z0 - AHEAD - u * REACH;
+        for (const v of traffic) {
+          if (Math.abs(v.g.position.z - z) < v.box[2] / 2 + 1 && Math.abs(v.g.position.x - x) < v.box[0] / 2 + 1.2) hit[i] = Math.max(0.05, u - 0.03);
+        }
+      }
+      const end = ((i / (PLANS - 1)) * 2 - 1) * 13.5;
+      if (hit[i] === 1 && Math.abs(end - aim) < cost) [cost, best] = [Math.abs(end - aim), i];
+      stop[i] = still ? hit[i] : lerp(stop[i], hit[i], damp(hit[i] < stop[i] ? 16 : 5, dt));
+    }
+    let at = 0;
+    // The chosen one goes last, so it lies on top.
+    for (const i of Array.from({ length: PLANS }, (_, n) => n).sort((a, b) => Number(a === best) - Number(b === best))) {
+      const bad = hit[i] < 1;
+      const [r, g, b] = i === best ? BEST : bad ? BAD : FINE;
+      const wide = i === best ? 0.55 : bad ? 0.13 : 0.1;
+      for (let k = 0; k < STEPS; k++) {
+        const a = Math.min(k / STEPS, stop[i]);
+        const z = Math.min((k + 1) / STEPS, stop[i]);
+        const [xa, xz] = [sideways(i, a, x0), sideways(i, z, x0)];
+        const [za, zz] = [z0 - AHEAD - a * REACH, z0 - AHEAD - z * REACH];
+        const y = i === best ? 0.09 : 0.07;
+        const quad = [xa - wide, za, xa + wide, za, xz + wide, zz, xa - wide, za, xz + wide, zz, xz - wide, zz];
+        for (let n = 0; n < 6; n++, at++) {
+          fanPos[at * 3] = quad[n * 2];
+          fanPos[at * 3 + 1] = y;
+          fanPos[at * 3 + 2] = quad[n * 2 + 1];
+          fanCol[at * 4] = r;
+          fanCol[at * 4 + 1] = g;
+          fanCol[at * 4 + 2] = b;
+          fanCol[at * 4 + 3] = seen * (i === best ? 0.95 : bad ? 0.85 : 0.4) * clamp((k + (n === 2 || n > 3 ? 1 : 0)) / 5);
+        }
+      }
+      const c = crosses[i];
+      c.visible = bad && seen > 0.01;
+      if (bad) c.position.set(sideways(i, stop[i], x0), 1.4, z0 - AHEAD - stop[i] * REACH + 0.2);
+    }
+    fanGeo.attributes.position.needsUpdate = true;
+    fanGeo.attributes.color.needsUpdate = true;
+  };
+
   let W = 1;
   let steer = 0;
   const look = new THREE.Vector3();
@@ -327,6 +415,7 @@ export function createRoad(canvas: HTMLCanvasElement, sheets: Sheet[]) {
         (v.tag.material as THREE.MeshBasicMaterial).opacity = seenNow;
         v.edges.scale.setScalar(1 + (1 - clamp((62 - ahead) / 10)) * 0.5);
       }
+      drawFan(camera.position.x * 0.6, z, reduced ? 0 : span(p, 0.6, 0.64), steer * 9, dt, reduced);
       renderer.render(scene, camera);
     },
     warm: () => warmUp(renderer, scene, camera),
@@ -344,4 +433,4 @@ export function createRoad(canvas: HTMLCanvasElement, sheets: Sheet[]) {
     },
   };
 }
-export type RoadScene = ReturnType<typeof createRoad>;
+export type RoadScene = Awaited<ReturnType<typeof createRoad>>;

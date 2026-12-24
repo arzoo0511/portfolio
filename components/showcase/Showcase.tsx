@@ -4,9 +4,11 @@ import { useEffect, useRef } from "react";
 import PortalDino from "./PortalDino";
 import Hansei from "./Hansei";
 import Nomly from "./Nomly";
+import Nova from "./Nova";
 import Redaction from "./Redaction";
 import Road from "./Road";
 import EcoPlanet from "./EcoPlanet";
+import Delta from "./Delta";
 import Jelly from "./Jelly";
 import Spiral from "./Spiral";
 import Tunnel from "./Tunnel";
@@ -48,14 +50,21 @@ function useNavTint(root: React.RefObject<HTMLElement | null>) {
 export default function Showcase() {
   const root = useRef<HTMLDivElement>(null);
   useNavTint(root);
+  // Read the code for the later 3D scenes while the visitor is still at the top.
+  useEffect(() => {
+    const idle = setTimeout(() => void import("./roadScene").then(() => import("./planetScene")).then(() => import("./tunnelScene")).catch(() => {}), 2500);
+    return () => clearTimeout(idle);
+  }, []);
   return (
     <div ref={root} className={css.showcase}>
       <PortalDino />
       <Hansei />
       <Nomly />
+      <Nova />
       <Redaction />
       <Road />
       <EcoPlanet />
+      <Delta />
       <Jelly />
       <Spiral />
       <Tunnel />

@@ -25,8 +25,6 @@ export const hero = {
   dirty: false,
 };
 
-/** Extra radius for the sun, in px. Sections use it to make the sun react. */
-export const sunKick = { r: 0 };
 
 const FRAG = `#version 300 es
 precision highp float;
@@ -107,16 +105,14 @@ function readStops(sections: HTMLElement[]) {
   for (const el of sections) {
     const r = el.getBoundingClientRect();
     const a = el.dataset.ground as InkKey;
-    const z = (el.dataset.groundEnd as InkKey) || a;
     // butter to eggplant goes by way of raspberry, or it turns to mud
     if (was && was !== a && was !== "mid" && a !== "mid" && !(was === "paper" && a === "hi") && !(was === "hi" && a === "paper")) {
       const y = (stops[stops.length - 1].y + r.top) / 2;
       stops.push({ y, c: ink.hot, b: ink.mid });
     }
     stops.push({ y: r.top, c: ink[a], b: ink[BLOOM[a]] });
-    if (z !== a) stops.push({ y: r.bottom - 1, c: ink[a], b: ink[BLOOM[a]] });
-    stops.push({ y: r.bottom, c: ink[z], b: ink[BLOOM[z]] });
-    was = z;
+    stops.push({ y: r.bottom, c: ink[a], b: ink[BLOOM[a]] });
+    was = a;
   }
   return stops;
 }
@@ -196,9 +192,7 @@ export function createGround(canvas: HTMLCanvasElement, root: HTMLElement) {
       const heroHere = hero.on && sections[0].getBoundingClientRect().bottom > 0;
 
       /* the navbar sits on whatever is printed under it */
-      const covers = [...root.querySelectorAll<HTMLElement>("[data-cover]")].map((el) => ({ el, r: el.getBoundingClientRect() }));
-      let under = colourAt(stops, 34);
-      for (const c of covers) if (c.r.top <= 34 && c.r.bottom > 34) under = ink[c.el.dataset.cover as InkKey];
+      const under = colourAt(stops, 34);
       const header = document.querySelector<HTMLElement>("header");
       const next = heroHere && hero.melt < 0.02 && hero.top > -window.innerHeight * 0.5 ? "transparent" : css(under);
       if (header && next !== nav) {
@@ -207,7 +201,6 @@ export function createGround(canvas: HTMLCanvasElement, root: HTMLElement) {
         header.style.setProperty("--nav-ink", bright(under) > 0.5 ? "var(--lo)" : "var(--paper)");
       }
       if (!gl || !prog) return;
-      if (covers.some((c) => c.r.top <= 0 && c.r.bottom >= H)) return; // nothing of it would show
 
       /* the eight stops around the screen */
       let from = 0;
@@ -258,7 +251,7 @@ export function createGround(canvas: HTMLCanvasElement, root: HTMLElement) {
       gl.uniform1fv(at("uY"), ys);
       gl.uniform3fv(at("uC"), cs);
       gl.uniform3fv(at("uB"), bs);
-      gl.uniform4f(at("uSun"), sun?.x ?? 0, sun?.y ?? 0, Math.max(1, (sun?.r ?? 1) + sunKick.r), sun?.on ?? 0);
+      gl.uniform4f(at("uSun"), sun?.x ?? 0, sun?.y ?? 0, Math.max(1, sun?.r ?? 1), sun?.on ?? 0);
       f1("uSolid", sun?.solid ?? 0);
       c3("uSunA", sun?.a ?? ink.hot);
       c3("uSunB", sun?.b ?? ink.hi);

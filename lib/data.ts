@@ -103,7 +103,7 @@ export const experience: Experience[] = [
       },
       {
         title: "NOVA",
-        body: "Project lead of an on-device voice assistant for Android. I trained its wake-word classifier and ran a 2,880-run speech benchmark. English commands reached 98% accuracy in quiet.",
+        body: "Project lead of an on-device voice assistant for Android. I trained its wake-word classifier and ran a 2,880-run speech benchmark. English commands reached 98% accuracy in quiet, and the noise tests stopped a change that would have cut recall from 92% to 16%.",
         stack: ["PyTorch", "ONNX Runtime", "Android"],
       },
       {
@@ -125,7 +125,7 @@ export const experience: Experience[] = [
     highlights: [
       {
         title: "UniBot",
-        body: "A production RAG assistant. Built the LangChain + Hugging Face retrieval pipeline, the PostgreSQL data layer, and the Node.js interface, improving response reliability and scaling the system to production.",
+        body: "Led and built a production RAG assistant for a live fintech app: retrieval with LangChain, Hugging Face and FAISS, a PostgreSQL data layer and a Node.js interface.",
         stack: ["LangChain", "Hugging Face", "PostgreSQL", "Node.js", "FAISS", "RAG"],
       },
     ],
@@ -174,6 +174,7 @@ export const projects: Project[] = [
       { k: "6", v: "equities" },
     ],
     links: [
+      { label: "Live", href: "https://hansei.streamlit.app/" },
       { label: "GitHub", href: "https://github.com/arzoo0511/SCAATA" },
       { label: "Paper", href: "https://www.overleaf.com/read/pdpqzkdmvfzr#bf66fe" },
     ],
@@ -189,7 +190,7 @@ export const projects: Project[] = [
     stack: ["YOLOv8", "TensorFlow", "OpenCV", "Pandas", "Scikit-learn"],
     metrics: [{ k: "#26", v: "of 500+ teams · SIH" }],
     links: [
-      { label: "GitHub", href: socials.github },
+      { label: "GitHub", href: "https://github.com/arzoo0511/paths-predictive-ai-traffic-handling-systems" },
       { label: "Paper", href: "https://www.overleaf.com/read/fvzcjrhxqbqc#eb9094" },
     ],
     featured: true,
@@ -205,7 +206,10 @@ export const projects: Project[] = [
       { k: "52", v: "forks" },
       { k: "7", v: "mentors" },
     ],
-    links: [{ label: "GitHub", href: "https://github.com/arzoo0511/ecoplay.git" }],
+    links: [
+      { label: "Play it", href: "https://ecoplay-gamma.vercel.app" },
+      { label: "GitHub", href: "https://github.com/arzoo0511/ecoplay" },
+    ],
     featured: true,
     image: "/projects/ecoplay.png",
   },
@@ -215,7 +219,7 @@ export const projects: Project[] = [
     blurb:
       "Heikin-Ashi preprocessing adapts to volatility regimes, then a Random Forest classifier evaluates candlestick-pattern predictiveness.",
     stack: ["Python", "Heikin-Ashi", "Random Forest", "Scikit-learn"],
-    links: [{ label: "Paper", href: socials.github }],
+    links: [],
     award: "Published · ICCET 2026",
   },
   {
@@ -230,6 +234,17 @@ export const projects: Project[] = [
     ],
     featured: true,
     image: "/projects/nomly.png",
+  },
+  {
+    name: "Indic Voice PII Guard",
+    tag: "Spoken PII Redaction for Indian Languages",
+    blurb:
+      "Catches Aadhaar, PAN, phone and OTP numbers spoken in Hindi, English or Hinglish. A library, a command-line tool and an MCP server.",
+    stack: ["Python", "MCP"],
+    links: [
+      { label: "Try it", href: "https://huggingface.co/spaces/arzoo0511/indic-voice-pii" },
+      { label: "GitHub", href: "https://github.com/arzoo0511/indic-voice-pii" },
+    ],
   },
   {
     name: "Redactly",
@@ -275,7 +290,7 @@ export const publications: Publication[] = [
     venue: "ICCET 2026",
     status: "published",
     year: "2026",
-    href: socials.github,
+    href: "", // no link until there is one to the paper itself
   },
   // PATHS paper isn't submitted anywhere yet — add it back here once it's
   // actually under review/published at a venue.
@@ -298,7 +313,7 @@ export const blog: BlogPost[] = [
     category: "Agents",
     href: "https://medium.com/@arzoorai26/agentic-ai-for-autonomous-algorithmic-trading-systems-46e9c3231496",
     excerpt:
-      "The start of a research journey into how agentic architectures make trading systems smarter, more adaptive and more autonomous.",
+      "What changes when a trading system can plan its own steps and adapt as the market does.",
   },
   {
     title: "From Regional to Global: Spherical Graph Neural Networks for Weather Forecasting",
@@ -335,45 +350,86 @@ export const leadership = [
   },
 ];
 
-export const skills: { group: string; items: string[] }[] = [
+/** The same six groups as the résumé. `used` is where the site or the résumé shows it at work. */
+export const skills: { group: string; items: { name: string; used?: string }[] }[] = [
   {
-    group: "Languages",
-    items: ["Python", "Java", "C++", "JavaScript", "TypeScript", "SQL"],
-  },
-  {
-    group: "ML / AI",
+    group: "LLMs and RAG",
     items: [
-      "PyTorch",
-      "TensorFlow",
-      "Scikit-learn",
-      "Hugging Face",
-      "LangChain",
-      "LLMs",
-      "RAG",
-      "Reinforcement Learning",
-      "FAISS",
-      "Chroma",
-      "NumPy",
-      "Pandas",
-      "OpenCV",
+      { name: "RAG", used: "UniBot and Delta Motors" },
+      { name: "Hybrid search", used: "Delta Motors" },
+      { name: "Re-ranking", used: "Delta Motors" },
+      { name: "Embeddings", used: "Dino and Delta Motors" },
+      { name: "LangChain", used: "UniBot" },
+      { name: "LangGraph" },
+      { name: "Hugging Face", used: "UniBot" },
+      { name: "AI agents", used: "Hansei" },
+      { name: "Tool calling" },
+      { name: "Structured output", used: "Dino" },
+      { name: "MCP", used: "Indic Voice PII Guard" },
+      { name: "LoRA" },
     ],
   },
   {
-    group: "Backend & Data",
-    items: ["FastAPI", "Flask", "Node.js", "React.js", "PostgreSQL", "MySQL", "SQLite"],
+    group: "Model serving",
+    items: [
+      { name: "llama.cpp", used: "Dino and Delta Motors" },
+      { name: "Ollama" },
+      { name: "vLLM" },
+      { name: "GGUF", used: "Delta Motors" },
+      { name: "ONNX Runtime", used: "NOVA" },
+      { name: "FAISS", used: "UniBot" },
+      { name: "ChromaDB" },
+    ],
   },
   {
-    group: "Tooling",
+    group: "Machine learning",
     items: [
-      "Git",
-      "Docker",
-      "Ollama",
-      "llama.cpp",
-      "Selenium",
-      "Postman",
-      "pytest",
-      "GitHub Copilot",
-      "Claude Code",
+      { name: "PyTorch", used: "NOVA and SA-TJA" },
+      { name: "TensorFlow", used: "PATHS" },
+      { name: "scikit-learn", used: "the candlestick paper" },
+      { name: "XGBoost", used: "SCAATA" },
+      { name: "pandas" },
+      { name: "NumPy" },
+      { name: "YOLOv8", used: "PATHS" },
+      { name: "RT-DETR" },
+      { name: "Reinforcement learning", used: "SCAATA" },
+      { name: "Trajectory prediction", used: "SA-TJA" },
+    ],
+  },
+  {
+    group: "Evaluation",
+    items: [
+      { name: "RAG evaluation", used: "Delta Motors" },
+      { name: "Hallucination testing", used: "Delta Motors" },
+      { name: "PII redaction", used: "Indic Voice PII Guard and Redactly" },
+      { name: "Walk-forward validation", used: "Hansei" },
+      { name: "MLflow" },
+      { name: "pytest" },
+    ],
+  },
+  {
+    group: "Speech",
+    items: [
+      { name: "faster-whisper", used: "Dino" },
+      { name: "openWakeWord", used: "Dino" },
+      { name: "Silero VAD" },
+      { name: "Vosk" },
+      { name: "Piper", used: "Dino" },
+    ],
+  },
+  {
+    group: "Engineering",
+    items: [
+      { name: "Python", used: "most of it" },
+      { name: "SQL", used: "Nomly" },
+      { name: "TypeScript", used: "Delta Motors and Nomly" },
+      { name: "FastAPI", used: "Nomly" },
+      { name: "PostgreSQL", used: "UniBot and EcoPlay" },
+      { name: "Docker", used: "Delta Motors" },
+      { name: "GitHub Actions", used: "Hansei" },
+      { name: "Linux" },
+      { name: "Git" },
+      { name: "AWS", used: "my Machine Learning Engineer certification" },
     ],
   },
 ];

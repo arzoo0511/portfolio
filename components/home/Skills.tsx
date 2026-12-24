@@ -1,7 +1,7 @@
 "use client";
 
 // A wall of words that always fills its width. Pull one word wide and the rest of
-// its row gets narrower to make room.
+// its row gets narrower to make room. The line underneath says where that word was used.
 
 import { useEffect, useRef, useState } from "react";
 import { skills } from "@/lib/data";
@@ -9,7 +9,8 @@ import { skillsCopy as copy } from "@/lib/home";
 import { clamp, damp, lerp, pointer, useReducedMotion, useStage } from "@/components/showcase/stage";
 import s from "./home.module.css";
 
-const WORDS = skills.flatMap((g, group) => g.items.map((name) => ({ name, group })));
+const WORDS = skills.flatMap((g, group) => g.items.map((x) => ({ ...x, group })));
+const about = (i: number) => (WORDS[i].used ? `${WORDS[i].name}: used in ${WORDS[i].used}` : `${WORDS[i].name}: ${skills[WORDS[i].group].group}`);
 /** One dial from thin and narrow (0) to black and wide (1). */
 const vary = (k: number) => `"wdth" ${(62 + 63 * k).toFixed(1)}, "wght" ${(320 + 560 * k).toFixed(0)}`;
 const STEPS = [0, 0.25, 0.5, 0.75, 1];
@@ -25,6 +26,7 @@ export default function Skills() {
   const [scale, setScale] = useState<number[]>([]);
   const [ready, setReady] = useState(false);
   const [group, setGroup] = useState<number | null>(null);
+  const [word, setWord] = useState(-1);
   const live = useRef<{ words: Word[]; rows: number[][]; scale: number[]; width: number; size: number; tapped: number }>({ words: [], rows: [], scale: [], width: 0, size: 0, tapped: -1 });
   const reduced = useReducedMotion();
 
@@ -58,7 +60,7 @@ export default function Skills() {
       const width = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       // On wide screens the last row stops above Dino, who sits in the corner.
       const above = box.getBoundingClientRect().top - root.current.getBoundingClientRect().top;
-      const room = width < 700 ? window.innerHeight * 0.78 : Math.min(window.innerHeight * 0.7, window.innerHeight - above - 104);
+      const room = width < 700 ? window.innerHeight * 0.78 : Math.min(window.innerHeight * 0.7, window.innerHeight - above - 132);
       const pack = (size: number) => {
         const out: number[][] = [[]];
         let x = 0;
@@ -124,7 +126,7 @@ export default function Skills() {
         const cx = x + cw / 2;
         x += cw + size * 0.22;
         let pull = 0;
-        if (group !== null) pull = w.group === group ? 1 : -0.5;
+        if (group !== null) pull = w.group === group ? 1.2 : -0.6;
         else if (L.tapped === ids[j]) pull = 1.4;
         else if (near) {
           const dx = Math.max(0, Math.abs(pointer.x - cx) - cw / 2) / (f.w * 0.1);
@@ -171,17 +173,28 @@ export default function Skills() {
           ))}
         </div>
       </div>
-      <ul ref={wall} className={s.wall} data-ready={ready} data-reduced={reduced} style={{ position: "relative" }}>
+      <ul ref={wall} className={s.wall} data-ready={ready} data-reduced={reduced} style={{ position: "relative" }} onPointerLeave={() => setWord(-1)}>
         {rows.map((ids, r) => (
           <li key={r} className={s.row} style={{ fontSize: `calc(var(--size, 9vw) * ${scale[r] ?? 1})` }}>
             {ids.map((i) => (
-              <span key={i} data-i={i} className={s.word} onClick={() => (live.current.tapped = live.current.tapped === i ? -1 : i)}>
+              <span
+                key={i}
+                data-i={i}
+                className={s.word}
+                data-off={group !== null && WORDS[i].group !== group}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setWord(i)}
+                onClick={() => {
+                  live.current.tapped = live.current.tapped === i ? -1 : i;
+                  setWord(live.current.tapped);
+                }}
+              >
                 {WORDS[i].name}{" "}
               </span>
             ))}
           </li>
         ))}
       </ul>
+      <p className={s.usedIn}>{word >= 0 ? about(word) : copy.hint}</p>
     </section>
   );
 }

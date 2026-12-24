@@ -14,7 +14,7 @@ export default function Skills() {
                 {group.group}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
+                {group.items.map(({ name: item }) => (
                   <span
                     key={item}
                     className="pill px-3 py-1 text-xs font-medium"

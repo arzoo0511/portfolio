@@ -1,94 +1,130 @@
-// Words on the home page. Names, jobs, papers and links still come from lib/data.ts;
-// this file holds the lines written for each scene.
+// Words on the home page. This page is about the person; what each project does and how it
+// scored belongs to /projects (lib/showcase.ts). Papers and links still come from lib/data.ts.
 
-import { education, experience, publications } from "@/lib/data";
+import { publications } from "@/lib/data";
 
 export const hero = {
-  line: "I build systems that see, listen and decide: traffic-jam assist for roads without lanes, a voice assistant that never goes online, trading agents that argue with themselves.",
-  now: "AI Technology Intern at Deloitte. Studying computer science at Bennett University, Delhi NCR.",
+  role: "AI and machine learning engineer",
+  line: "I build voice assistants that run offline, agents that look things up before they answer, and the tests that catch them out.",
+  proof: ["AI intern at Deloitte", "AWS Certified ML Engineer", "Paper at IEEE FMLDS 2026", "Graduating May 2027"],
 };
 
 export const skillsCopy = {
   title: "The toolbox",
   kanji: "技術",
-  hint: "Run your cursor along the wall, or pull one group forward.",
-  hintTouch: "Tap a word, or pull one group forward.",
+  hint: "Point at a word, or tap it, to see where I used it.",
 };
 
-/* The departures board. 21 letters a line at most; capitals, digits and . & / – only. */
-const [deloitte, univest] = experience;
+/* Dino, asked about its maker. */
+export const host = {
+  title: "Ask Dino",
+  kanji: "声",
+  body: "This is Dino, the car assistant I’m building at Deloitte. Today it answers for me. Talk to it, type, or press a question.",
+  asks: ["Who is Arzoo?", "What did Arzoo study?", "Any prizes?", "How do I reach Arzoo?", "Tell me a joke"],
+};
+
+/* Four decisions from real work. The visitor goes first. `sent` is what I did. */
+export type Parcel = { from: string; ask: string; sent: boolean; did: string };
+export const decisions = {
+  title: "Would you ship it?",
+  kanji: "判断",
+  lead: "Four real decisions from my work. You go first, then the parcel tells you what I did.",
+  ship: "Ship it",
+  hold: "Hold it",
+  next: "Next parcel",
+  parcels: [
+    {
+      from: "SCAATA",
+      ask: "This trading agent has studied 245,000 examples. Put it to work?",
+      sent: false,
+      did: "I ran it 405 times first. It lost to simply holding the shares, so I replaced it with one that explains itself.",
+    },
+    {
+      from: "SA-TJA",
+      ask: "The new model predicts traffic with 4.9% less error than the simple one. Switch to it?",
+      sent: false,
+      did: "It missed the driving test I had set in advance. I kept the simple one.",
+    },
+    {
+      from: "EcoPlay",
+      ask: "45 people want to change your code. Let them?",
+      sent: true,
+      did: "That is how EcoPlay got its 45 contributors, and 52 forks.",
+    },
+    {
+      from: "NOVA",
+      ask: "This phone assistant gets 98% of commands right in a quiet room. Release it?",
+      sent: false,
+      did: "It also woke up when nobody had called it. I advised against release.",
+    },
+  ] as Parcel[],
+  end: "I test things hard before I trust them.",
+  again: "Start again",
+};
+
+/* The departures board: my route, newest first. 21 letters a line at most; capitals, digits
+   and . , % & / – only. The bottom row is the bright one. */
 export const work = {
-  title: "Where I’ve worked",
+  title: "The route so far",
   kanji: "経歴",
   stops: [
-    { board: ["DELOITTE", "AI TECHNOLOGY INTERN", "JUN 2026 – PRESENT", "DINO"], ...deloitte.highlights[0] },
-    { board: ["DELOITTE", "AI TECHNOLOGY INTERN", "JUN 2026 – PRESENT", "NOVA"], ...deloitte.highlights[1] },
-    { board: ["DELOITTE", "AI TECHNOLOGY INTERN", "JUN 2026 – PRESENT", "SA–TJA"], ...deloitte.highlights[2] },
-    { board: ["UNIVEST", "TECHNOLOGY INTERN", "JUN 2025 – AUG 2025", "UNIBOT"], ...univest.highlights[0] },
     {
-      board: ["BENNETT UNIVERSITY", "B.TECH COMPUTER SCI.", "AUG 2023 – MAY 2027", "CGPA 8.68 / 10"],
-      title: education.degree,
-      body: `At ${education.school}. Also an ${education.cert}.`,
-      stack: [] as string[],
+      board: ["DELOITTE", "AI TECHNOLOGY INTERN", "FROM JUNE 2026", "ON BOARD NOW"],
+      said: "since June 2026",
+      title: "AI Technology Intern, Deloitte",
+      body: "I lead work on two voice assistants, one for cars and one for Android phones, and on a traffic-jam assist for roads without lanes, in simulation.",
+      link: { label: "See what I’m building", href: "/projects" },
+    },
+    {
+      board: ["AWS CERTIFIED", "ML ENGINEER ASSOCIATE", "APRIL 2026", "PASSED"],
+      said: "April 2026",
+      title: "Machine Learning Engineer, Associate",
+      body: "I also have four from NPTEL. One is Elite, in the top 5% of 8,415 people.",
+      link: null,
+    },
+    {
+      board: ["UNIVEST", "TECHNOLOGY INTERN", "FROM JUNE 2025", "TO AUGUST 2025"],
+      said: "June to August 2025",
+      title: "Technology Intern, Univest",
+      body: "I led and built the assistant inside their live fintech app. It looks things up before it answers.",
+      link: null,
+    },
+    {
+      board: ["BENNETT UNIVERSITY", "B.TECH, CS AND AI", "FROM AUGUST 2023", "ARRIVING MAY 2027"],
+      said: "August 2023 to May 2027",
+      title: "Computer Science and Engineering, specialising in AI",
+      body: "Final year. 8.68 out of 10 so far.",
+      link: null,
+    },
+    {
+      board: ["NEXT DEPARTURE", "AFTER MAY 2027", "PLATFORM –", "DESTINATION OPEN"],
+      said: "after May 2027",
+      title: "Not decided yet",
+      body: "I graduate in May 2027. If you know where this goes next, tell me.",
+      link: { label: "Write to me", href: "#connect" },
     },
   ],
 };
 
-export const year = {
-  title: "One year around the sun",
-  kanji: "音",
-  body: "Every dot is a day of my GitHub. Each spoke is a week, each ring a weekday, and busier days are bigger. Press the sun and it plays itself, tuned like a koto.",
-  play: "Play the year",
-  stop: "Stop",
-};
-
-/* Six posters. Links come from the project of the same name in lib/data.ts. */
-export const works = {
-  title: "Six projects",
+/* Only names here. Each one prints a picture and opens its own scene on /projects. */
+export const index = {
+  title: "Ten projects, next door",
   kanji: "作品",
-  lead: "One poster each, printed as you scroll. All of them react to you.",
-  all: "See every project, taken apart",
-  dino: {
-    body: "An offline voice assistant for the car, and the 12 cm robot built to carry it. Go on, say something. It answers out loud.",
-    asks: ["Who made you?", "I’m freezing", "Tell me a joke", "Take me to the papers", "Change the colours"],
-  },
-  scaata: {
-    body: "79 trading strategies became 245,000 lessons for one agent, so it began with 46% less policy loss than an agent starting cold.",
-    note: "Accepted at IEEE FMLDS 2026, Japan",
-  },
-  paths: {
-    body: "Reads CCTV from streets where nobody keeps to a lane. It finds vehicles, forecasts traffic and flags violations.",
-    note: "Placed 26th of 500+ teams at Smart India Hackathon",
-  },
-  ecoplay: {
-    body: "A game where cleaning up the planet is how you learn. I run it as project admin for GirlScript Summer of Code 2026.",
-    note: "45 contributors so far. Move across the poster to plant more.",
-  },
-  nomly: {
-    body: "A full booking site, built solo. Two guests can never hold the same night.",
-    ask: "Click a dark window to book it. Then try to book a lit one.",
-  },
-  redactly: {
-    body: "Finds personal details in a document and swaps each one for a believable fake. The same person gets the same fake on every page.",
-    note: "Tested on a real SEBI IPO prospectus. The people on this poster are invented.",
-    // [original, replacement]; plain strings are left alone
-    text: [
-      "The company allotted 4,200 shares to ",
-      ["Meera Nair", "Kavya Rao"],
-      ", reachable at ",
-      ["meera.nair@example.com", "kavya.rao@example.org"],
-      ". ",
-      ["Meera Nair", "Kavya Rao"],
-      " holds PAN ",
-      ["ABCDE1234F", "PQRST6789K"],
-      ". Witnessed by ",
-      ["Rohan Iyer", "Dev Malik"],
-      " of ",
-      ["14 Lake Road, Pune", "92 Hill Lane, Agra"],
-      ".",
-    ] as (string | [string, string])[],
-  },
-};
+  lead: "This page is about me. The work has its own page, where you can take it apart.",
+  all: "Open all the projects",
+  list: [
+    { name: "Dino", what: "voice, in a car", to: "apart" },
+    { name: "NOVA", what: "voice, on a phone", to: "nova" },
+    { name: "SA-TJA", what: "driving without lanes", to: "sa-tja" },
+    { name: "Hansei", what: "trading on paper", to: "hansei" },
+    { name: "Delta Motors", what: "voice, for a showroom", to: "delta" },
+    { name: "PATHS", what: "traffic cameras", to: "paths" },
+    { name: "EcoPlay", what: "a game", to: "ecoplay" },
+    { name: "PII Guard", what: "privacy, by ear", to: "redaction" },
+    { name: "Redactly", what: "privacy, on paper", to: "redaction" },
+    { name: "Nomly", what: "bookings", to: "nomly" },
+  ],
+} as const;
 
 /* Papers. `source` is what shows before the scroll "compiles" it. */
 const [scaata, candles] = publications;
@@ -109,7 +145,7 @@ export const papers = {
       ruleSource: ["\\begin{equation}", "  L(\\theta) = \\hat{\\mathbb{E}}_t \\bigl[ \\min(r_t \\hat{A}_t,", "  \\mathrm{clip}(r_t, 1-\\epsilon, 1+\\epsilon)", "  \\hat{A}_t) \\bigr]", "\\end{equation}"],
       notes: ["r: how far a", "lesson moved it", "clip: never too", "far at once"],
       figure: "flow" as const,
-      caption: "From strategies to agent. The head start cut initial policy loss by 46%.",
+      caption: "From strategies to agent.",
     },
     {
       ...candles,
@@ -133,9 +169,9 @@ export const crowd = {
   kanji: "活動",
   hint: "Walk your cursor through the crowd. Some will follow you.",
   beats: [
-    { big: "150+", what: "people in one workshop", body: "I led an n8n automation workshop as Open Source Lead at Google Developer Group, May 2025 to May 2026, and contributed to 7+ open-source projects." },
+    { big: "150+", what: "people in one workshop", body: "They came to learn n8n automation. I ran it as Open Source Lead at Google Developer Group, a year in which I also contributed to 7+ open-source projects." },
     { big: "15+", what: "contributors mentored", body: "All on one multi-modal AI project at GirlScript Summer of Code, August to December 2025. I also reviewed and merged 30+ pull requests." },
-    { big: "Top 50", what: "of 300+ mentors", body: "Where that season ended up in GirlScript Summer of Code’s ranking." },
+    { big: "Top 50", what: "of 300+ mentors", body: "My rank as a mentor in GirlScript Summer of Code 2025." },
   ],
 };
 

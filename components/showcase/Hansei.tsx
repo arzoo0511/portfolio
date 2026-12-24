@@ -1,20 +1,32 @@
 "use client";
 
-// Thousands of dots. They start as noise, settle into Hansei's real backtest
-// curve, then into its name. The cursor blows straight through them.
+// Thousands of dots. They start as noise, then hang from the top of a chart: how far
+// below its own best day each strategy sat, week by week. Then they spell its name.
+// The cursor blows straight through them.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { hansei } from "@/lib/showcase";
-import { curveEnd, curveStart, hanseiCurve, holdCurve } from "@/lib/hansei-curve";
+import { curveEnd, curveStart, hanseiCurve, holdCurve, worst } from "@/lib/hansei-curve";
 import { clamp, damp, isNarrow, pointer, useStage } from "./stage";
 import { Links } from "./ui";
 import css from "./showcase.module.css";
 
 const TEAL = "#00809c";
 const RED = "#a3201a";
-const Y_MIN = 6000;
-const Y_MAX = 24000;
-const money = (v: number) => `₹${Math.round(v).toLocaleString("en-IN")}`;
+const FLOOR = -0.45; // bottom of the chart
+const LAST = hanseiCurve.length - 1;
+const percent = (v: number) => `${v < -0.005 ? "−" : ""}${Math.abs(v * 100).toFixed(0)}%`;
+/** How far under its best value so far, at every step. */
+const under = (curve: number[]) => {
+  let best = 0;
+  return curve.map((v) => v / (best = Math.max(best, v)) - 1);
+};
+const mine = under(hanseiCurve);
+const theirs = under(holdCurve);
+const at = (series: number[], u: number) => {
+  const a = Math.floor(u);
+  return series[a] + (series[Math.min(a + 1, LAST)] - series[a]) * (u - a);
+};
 
 type Plot = { x: number; y: number; w: number; h: number };
 type Field = {
@@ -38,7 +50,7 @@ function plotFor(w: number, h: number, floor: number): Plot {
   }
   return { x: w * 0.4, y: h * 0.2, w: w * 0.53, h: h * 0.56 };
 }
-const plotY = (v: number, b: Plot) => b.y + b.h * (1 - (v - Y_MIN) / (Y_MAX - Y_MIN));
+const plotY = (v: number, b: Plot) => b.y + b.h * (v / FLOOR);
 
 function build(w: number, h: number, floor: number): Field {
   const narrow = isNarrow(w, h);
@@ -71,7 +83,6 @@ function build(w: number, h: number, floor: number): Field {
   const ink: number[] = [];
   for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) if (px[(y * c.width + x) * 4 + 3] > 120) ink.push(x, y);
 
-  const last = hanseiCurve.length - 1;
   for (let i = 0; i < n; i++) {
     f.red[i] = i % 5 < 2 ? 1 : 0;
     f.size[i] = 1.3 + Math.random() * 1.5;
@@ -81,12 +92,24 @@ function build(w: number, h: number, floor: number): Field {
     f.shapes[0][i * 2] = narrow ? Math.random() * w : w * (0.4 + Math.random() * 0.61);
     f.shapes[0][i * 2 + 1] = Math.random() * (narrow ? floor - 34 : h);
 
-    const u = Math.random() * last;
-    const a = Math.floor(u);
-    const series = f.red[i] ? holdCurve : hanseiCurve;
-    const v = series[a] + (series[Math.min(a + 1, last)] - series[a]) * (u - a);
-    f.shapes[1][i * 2] = plot.x + (u / last) * plot.w;
-    f.shapes[1][i * 2 + 1] = plotY(v, plot) + (Math.random() - 0.5) * 3.4;
+    // A third of the dots draw the line itself. The rest fill the hole above it:
+    // teal for what Hansei lost, red for what holding lost on top of that.
+    let u = Math.random() * LAST;
+    let v = at(f.red[i] ? theirs : mine, u);
+    if (i % 3) {
+      for (let k = 0; k < 60; k++) {
+        const x = Math.random() * LAST;
+        const y = Math.random() * worst.hold;
+        const own = at(mine, x);
+        if (f.red[i] ? y < own && y > at(theirs, x) : y > own) {
+          u = x;
+          v = y;
+          break;
+        }
+      }
+    }
+    f.shapes[1][i * 2] = plot.x + (u / LAST) * plot.w;
+    f.shapes[1][i * 2 + 1] = plotY(v, plot) + (Math.random() - 0.5) * 2.6;
 
     const k = ink.length ? Math.floor(Math.random() * (ink.length / 2)) * 2 : 0;
     f.shapes[2][i * 2] = plot.x + plot.w / 2 - c.width / 2 + (ink[k] ?? 0) + Math.random() * 2;
@@ -228,13 +251,13 @@ export default function Hansei() {
         }
         if (inside) {
           const u = clamp((mx - b.x) / b.w);
-          const i = Math.round(u * (hanseiCurve.length - 1));
+          const i = Math.round(u * LAST);
           const t0 = Date.parse(curveStart);
           const when = new Date(t0 + u * (Date.parse(curveEnd) - t0));
-          el.style.transform = `translate(${clamp(mx - b.x + 14, 0, b.w - 165)}px, ${u < 0.4 ? 6 : b.h - 92}px)`;
+          el.style.transform = `translate(${clamp(mx - b.x + 14, 0, b.w - 165)}px, ${b.h - 92}px)`;
           el.children[0].textContent = when.toLocaleDateString("en-GB", { month: "short", year: "numeric" });
-          el.children[1].textContent = `Hansei ${money(hanseiCurve[i])}`;
-          el.children[2].textContent = `Holding ${money(holdCurve[i])}`;
+          el.children[1].textContent = `Hansei ${percent(mine[i])}`;
+          el.children[2].textContent = `Holding ${percent(theirs[i])}`;
         }
       }
     },
@@ -264,14 +287,23 @@ export default function Hansei() {
       >
         <canvas ref={canvas} className={css.canvas} aria-hidden />
 
-        <div ref={axis} className={css.axis} role="img" aria-label="Backtest from January 2020 to December 2026. Starting at 10,000 rupees, Hansei ends at 20,896 and holding ends at 21,836. Worst fall: Hansei 27 percent, holding 39 percent.">
-          {[10000, 15000, 20000].map((v) => (
-            <span key={v} className={css.tick} style={{ top: `${(1 - (v - Y_MIN) / (Y_MAX - Y_MIN)) * 100}%` }}>
-              <b>{money(v)}</b>
+        <div ref={axis} className={css.axis} role="img" aria-label="How far below its own best day each strategy sat, week by week, from January 2020 to December 2026. At worst Hansei was 27 percent down and holding was 39 percent down.">
+          {[0, -0.1, -0.2, -0.3, -0.4].map((v) => (
+            <span key={v} className={css.tick} style={{ top: `${(v / FLOOR) * 100}%` }}>
+              <b>{percent(v)}</b>
             </span>
           ))}
+          <span className={css.worst} style={{ top: `${(worst.hansei / FLOOR) * 100}%`, color: TEAL }}>
+            <b>Hansei’s worst day, {percent(worst.hansei)}</b>
+          </span>
+          <span className={css.worst} style={{ top: `${(worst.hold / FLOOR) * 100}%`, color: RED }}>
+            <b>Holding’s worst day, {percent(worst.hold)}</b>
+          </span>
           <span className={css.year} style={{ left: 0 }}>
             2020
+          </span>
+          <span className={css.year} style={{ left: 0, right: 0, textAlign: "center" }}>
+            Drawn week by week
           </span>
           <span className={css.year} style={{ right: 0 }}>
             Dec 2026

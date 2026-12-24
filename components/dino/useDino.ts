@@ -11,8 +11,8 @@ export type Phase = "idle" | "listening" | "thinking" | "talking";
 export type Turn = { heard: string; line: Line; tier: Match["tier"]; ms: number };
 
 // Section ids, by page. Everything else is a plain path.
-const HOME = ["connect", "publications", "experience", "skills", "leadership", "blog", "music"];
-const SCENES = ["apart", "hansei", "nomly", "redaction", "paths", "ecoplay"];
+const HOME = ["connect", "publications", "experience", "skills", "leadership", "blog", "decisions"];
+const SCENES = ["apart", "hansei", "nomly", "nova", "redaction", "paths", "sa-tja", "ecoplay", "delta"];
 
 const nothing = () => () => {};
 
@@ -52,10 +52,8 @@ export function useDino() {
       } else if (to === "ink") {
         window.dispatchEvent(new Event("home:ink"));
         if (path === "/projects") router.push("/");
-      } else if (HOME.includes(to)) {
-        jump("/", to);
-        if (to === "music") setTimeout(() => window.dispatchEvent(new Event("home:music")), 1200);
       } else if (SCENES.includes(to)) jump("/projects", to);
+      else if (HOME.includes(to)) jump("/", to);
     },
     [path, router],
   );

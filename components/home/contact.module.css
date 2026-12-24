@@ -36,6 +36,25 @@
   text-decoration-thickness: 0.09em;
   text-underline-offset: 0.2em;
 }
+.mailRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1.2rem;
+}
+.copy {
+  min-height: 2.75rem;
+  min-width: 4.6rem;
+  text-align: left;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.copy:hover {
+  text-decoration-thickness: 0.18em;
+}
 .links {
   display: flex;
   flex-wrap: wrap;

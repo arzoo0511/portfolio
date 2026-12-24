@@ -4,7 +4,7 @@
 // facing page of each article is a small drawing of what it is about.
 
 import { useEffect, useRef, useState } from "react";
-import { blog } from "@/lib/data";
+import { blog, socials } from "@/lib/data";
 import { writing } from "@/lib/home";
 import { clamp, damp, ease, isNarrow, lerp, pointer, span, useStage } from "@/components/showcase/stage";
 import { css as paint, ink } from "./ink";
@@ -234,6 +234,7 @@ export default function Writing() {
               <p>{b.excerpt}</p>
               <p className={c.meta}>
                 {b.date}, {b.readTime} read
+                {b.href === socials.medium && ". Find it on my Medium page"}
               </p>
             </a>,
           ])}

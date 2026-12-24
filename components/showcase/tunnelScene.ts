@@ -1,11 +1,42 @@
-// Fly through every picture on the page. The scroll is the throttle, and it is
-// not linear: the last third is warp speed.
+// Fly through every result on the page, then the pictures. The scroll is the throttle,
+// and it is not linear: the first two thirds are slow enough to read, the rest is warp speed.
 
 import * as THREE from "three";
 import { clamp, damp, ease, lerp, pointer, type Frame } from "./stage";
-import { warmUp } from "./warm";
+import type { Result } from "@/lib/showcase";
+import { nextFrame, warmUp } from "./warm";
 
-export function createTunnel(canvas: HTMLCanvasElement, sources: string[]) {
+const FACE = `Unbounded, "Arial Black", sans-serif`;
+
+function resultTexture(r: Result) {
+  const c = document.createElement("canvas");
+  c.width = 768;
+  c.height = 480;
+  const g = c.getContext("2d")!;
+  g.fillStyle = r.color;
+  g.fillRect(0, 0, 768, 480);
+  g.fillStyle = r.ink;
+  let size = 210;
+  g.font = `800 ${size}px ${FACE}`;
+  size = Math.min(size, (size * 690) / g.measureText(r.big).width);
+  g.font = `800 ${size}px ${FACE}`;
+  g.fillText(r.big, 38, 60 + size * 0.82);
+  // The words under it, over as many lines as they need.
+  g.font = `600 40px ${FACE}`;
+  const rows: string[] = [""];
+  for (const w of r.small.split(" ")) {
+    const next = `${rows[rows.length - 1]} ${w}`.trim();
+    if (g.measureText(next).width > 690) rows.push(w);
+    else rows[rows.length - 1] = next;
+  }
+  rows.forEach((row, i) => g.fillText(row, 38, 436 - (rows.length - 1 - i) * 52));
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+export async function createTunnel(canvas: HTMLCanvasElement, results: Result[], sources: string[]) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setClearColor(0x07070c);
   const scene = new THREE.Scene();
@@ -14,7 +45,7 @@ export function createTunnel(canvas: HTMLCanvasElement, sources: string[]) {
 
   const loader = new THREE.TextureLoader();
   const loads: Promise<void>[] = [];
-  const textures = sources.map((src) => {
+  const photos = sources.map((src) => {
     let done = () => {};
     loads.push(new Promise((r) => (done = r)));
     const t = loader.load(src, done, undefined, done); // a missing photo should not hold up the rest
@@ -23,23 +54,31 @@ export function createTunnel(canvas: HTMLCanvasElement, sources: string[]) {
     return t;
   });
 
-  const GAP = 3.1;
-  const COUNT = 56;
-  const LENGTH = GAP * COUNT;
+  // Every other card after the first few is a picture, and once all have been seen they go round again.
+  const textures: THREE.Texture[] = [];
+  for (const [i, r] of results.entries()) {
+    if (i % 3 === 0) await nextFrame();
+    textures.push(resultTexture(r));
+    if (i % 2 && photos[(i - 1) / 2]) textures.push(photos[(i - 1) / 2]);
+  }
+
+  const GAP = 3.3;
+  const COUNT = 48;
+  const START = 37; // the title has the first stretch to itself
+  const LENGTH = GAP * COUNT + START - 11;
   const geo = new THREE.PlaneGeometry(6.4, 4, 12, 1);
   // Curve each picture so together they read as the wall of a tube.
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) pos.setZ(i, 0.075 * pos.getX(i) ** 2);
   geo.computeVertexNormals();
+  const angle = (i: number) => i * 2.39996 + 0.5;
   const cards = Array.from({ length: COUNT }, (_, i) => {
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: textures[i % textures.length], side: THREE.DoubleSide }));
-    const a = i * 2.39996;
+    // Round the wall of the tube, each turned in to face the middle but never tipped over.
+    const a = angle(i);
     const g = new THREE.Group();
-    g.rotation.z = a;
-    m.position.y = -6.1;
-    m.rotation.x = -Math.PI / 2 + 0.62;
-    if (Math.cos(a) < 0) m.rotateZ(Math.PI); // keep the ones overhead the right way up
-    g.position.z = -8 - i * GAP;
+    g.position.z = -START - i * GAP;
+    m.rotation.set(Math.sin(a) * 0.5, -Math.cos(a) * 0.62, 0, "YXZ");
     g.add(m);
     scene.add(g);
     return g;
@@ -74,9 +113,16 @@ export function createTunnel(canvas: HTMLCanvasElement, sources: string[]) {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      // A tall screen gets a tall, thin tube with smaller cards, so whole results fit on it.
+      const thin = clamp((1.3 - w / h) / 0.8);
+      cards.forEach((c, i) => {
+        c.position.x = Math.cos(angle(i)) * lerp(5.4, 1.9, thin);
+        c.position.y = Math.sin(angle(i)) * lerp(3.9, 5.2, thin);
+        c.scale.x = c.scale.y = lerp(1, 0.62, thin);
+      });
     },
     frame({ p, t, dt, reduced }: Frame) {
-      const travel = (0.32 * p + 0.68 * Math.pow(p, 3)) * (LENGTH - 6) + (reduced ? 0 : Math.sin(t * 0.4) * 0.3);
+      const travel = (0.62 * p + 0.38 * Math.pow(p, 5)) * (LENGTH - 6) + (reduced ? 0 : Math.sin(t * 0.4) * 0.3);
       const z = -travel;
       const v = dt > 0 ? Math.abs(z - lastZ) / dt : 0;
       lastZ = z;
@@ -87,7 +133,7 @@ export function createTunnel(canvas: HTMLCanvasElement, sources: string[]) {
       sx = lerp(sx, on ? (pointer.x / W - 0.5) * 2 : 0, damp(3, dt));
       sy = lerp(sy, on ? (pointer.y / H - 0.5) * 2 : 0, damp(3, dt));
       camera.position.set(sx * 1.2, -sy * 0.9, z);
-      camera.rotation.set(-sy * 0.12, -sx * 0.16, p * 1.3);
+      camera.rotation.set(-sy * 0.12, -sx * 0.16, Math.sin(p * 5) * 0.06 + warp * 0.35);
       camera.fov = lerp(62, 122, warp);
       camera.updateProjectionMatrix();
 
@@ -120,4 +166,4 @@ export function createTunnel(canvas: HTMLCanvasElement, sources: string[]) {
     },
   };
 }
-export type TunnelScene = ReturnType<typeof createTunnel>;
+export type TunnelScene = Awaited<ReturnType<typeof createTunnel>>;

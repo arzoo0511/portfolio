@@ -4,7 +4,7 @@
 
 import * as THREE from "three";
 import { clamp, damp, ease, isNarrow, lerp, NAV, pointer, span, type Frame } from "./stage";
-import { warmUp } from "./warm";
+import { nextFrame, warmUp } from "./warm";
 
 const R = 2;
 const PEOPLE = 45; // one per contributor
@@ -43,7 +43,7 @@ function noise(x: number, y: number, z: number) {
 /** Above zero is land. */
 const height = (v: THREE.Vector3) => noise(v.x * 1.35 + 9, v.y * 1.35 + 4, v.z * 1.35 + 2) * 0.72 + noise(v.x * 3.1, v.y * 3.1 + 7, v.z * 3.1) * 0.28 - 0.5;
 
-export function createPlanet(canvas: HTMLCanvasElement, onPoint: (n: number) => void) {
+export async function createPlanet(canvas: HTMLCanvasElement, onPoint: (n: number) => void) {
   seed = 7;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   const scene = new THREE.Scene();
@@ -70,7 +70,9 @@ export function createPlanet(canvas: HTMLCanvasElement, onPoint: (n: number) => 
   const v = new THREE.Vector3();
   const mid = new THREE.Vector3();
   const c = new THREE.Color();
+  await nextFrame();
   for (let f = 0; f < n; f += 3) {
+    if (f % 6000 === 5997) await nextFrame();
     mid.set(0, 0, 0);
     for (let k = 0; k < 3; k++) mid.add(v.fromBufferAttribute(pos, f + k));
     mid.normalize();
@@ -93,11 +95,13 @@ export function createPlanet(canvas: HTMLCanvasElement, onPoint: (n: number) => 
     }
   }
   for (let i = 0; i < n; i++) {
+    if (i % 6000 === 0) await nextFrame();
     v.fromBufferAttribute(pos, i).normalize();
     const h = height(v);
     v.multiplyScalar(R * (1 + Math.max(0, h) * 0.24));
     pos.setXYZ(i, v.x, v.y, v.z);
   }
+  await nextFrame();
   geo.computeVertexNormals();
   geo.setAttribute("color", new THREE.BufferAttribute(dead, 3));
   geo.setAttribute("aLive", new THREE.BufferAttribute(live, 3));
@@ -115,6 +119,7 @@ export function createPlanet(canvas: HTMLCanvasElement, onPoint: (n: number) => 
   world.add(globe);
 
   /* ------------------------------------------------- where things can stand */
+  await nextFrame();
   const spots: THREE.Vector3[] = [];
   for (let i = 0; i < 620; i++) {
     const y = 1 - (2 * (i + 0.5)) / 620;
@@ -424,4 +429,4 @@ export function createPlanet(canvas: HTMLCanvasElement, onPoint: (n: number) => 
     },
   };
 }
-export type PlanetScene = ReturnType<typeof createPlanet>;
+export type PlanetScene = Awaited<ReturnType<typeof createPlanet>>;
